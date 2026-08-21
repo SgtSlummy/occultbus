@@ -11,8 +11,11 @@ from typing import Any
 import tarot_moa
 
 ROOT = Path(os.environ.get("OCCULTBUS_HOME", str(Path(__file__).resolve().parent)))
-CARDS_PATH = ROOT / "tarot_agent_cards.json"
-VERIFICATION_PATH = ROOT / "provider_verification.json"
+
+
+def runtime_root() -> Path:
+    candidate = Path(os.environ.get("OCCULTBUS_HOME", str(ROOT)))
+    return candidate if (candidate / "tarot_agent_cards.json").is_file() else ROOT
 
 KEY_CAPABILITIES = {
     "openai-codex": {"coding", "strategy", "synthesis", "reasoning", "analysis"},
@@ -35,14 +38,15 @@ KEY_CAPABILITIES = {
 
 
 def load_cards() -> list[dict[str, Any]]:
-    return json.loads(CARDS_PATH.read_text(encoding="utf-8"))["cards"]
+    return json.loads((runtime_root() / "tarot_agent_cards.json").read_text(encoding="utf-8"))["cards"]
 
 
 def verification_status() -> dict[str, str]:
-    if not VERIFICATION_PATH.exists():
+    verification_path = runtime_root() / "provider_verification.json"
+    if not verification_path.exists():
         return {}
     try:
-        records = json.loads(VERIFICATION_PATH.read_text(encoding="utf-8")).get("keys", [])
+        records = json.loads(verification_path.read_text(encoding="utf-8")).get("keys", [])
         return {record["key_handle"]: record["verification"] for record in records}
     except (json.JSONDecodeError, KeyError):
         return {}

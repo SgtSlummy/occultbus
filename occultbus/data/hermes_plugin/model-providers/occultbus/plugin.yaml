@@ -1,0 +1,5 @@
+name: occultbus-provider
+kind: model-provider
+version: 0.1.0
+description: Local OccultBus OpenAI-compatible model provider
+author: OccultBus Contributors

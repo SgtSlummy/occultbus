@@ -5,4 +5,5 @@ include deck.json
 include solomons_keys.json
 include tarot_agent_cards.json
 include occultbus.json
-recursive-include occultbus/data *.json *.md
+recursive-include occultbus/data *.json *.md *.py *.yaml
+recursive-include hermes_plugin *.py *.yaml

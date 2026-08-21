@@ -1259,67 +1259,601 @@
   "component": "Tarot Router",
   "events": [
     {
-      "at": 1787262243,
-      "card": "seeker-ollama",
-      "detail": "local preflight",
+      "at": 1787282481,
+      "card": "card-magician",
+      "detail": "dynamic card/key agent report",
       "kind": "success"
     },
     {
-      "at": 1787262244,
-      "card": "star-nvidia-nim",
-      "detail": "candidate report",
+      "at": 1787282481,
+      "card": "card-veil",
+      "detail": "dynamic card/key agent report",
       "kind": "success"
     },
     {
-      "at": 1787262250,
-      "card": "high-priestess-codex",
-      "detail": "final aggregation",
+      "at": 1787282481,
+      "card": "card-chariot",
+      "detail": "dynamic card/key agent report",
       "kind": "success"
     },
     {
-      "at": 1787267435,
-      "card": "opencode-zen",
-      "detail": "imported 64 staged enabled-model cards; no key copied and no billing activated",
-      "kind": "catalog_import"
-    },
-    {
-      "at": 1787269509,
-      "card": "seeker-ollama",
-      "detail": "local RAG preflight",
+      "at": 1787282489,
+      "card": "card-high-priestess",
+      "detail": "dynamic final aggregation",
       "kind": "success"
     },
     {
-      "at": 1787269510,
-      "card": "star-nvidia-nim",
-      "detail": "context-aware candidate report",
+      "at": 1787282496,
+      "card": "card-magician",
+      "detail": "dynamic card/key agent report",
       "kind": "success"
     },
     {
-      "at": 1787269518,
-      "card": "high-priestess-codex",
-      "detail": "RAG-aware final aggregation",
+      "at": 1787282496,
+      "card": "card-veil",
+      "detail": "dynamic card/key agent report",
       "kind": "success"
     },
     {
-      "at": 1787273661,
+      "at": 1787282496,
+      "card": "card-chariot",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282504,
+      "card": "card-high-priestess",
+      "detail": "dynamic final aggregation",
+      "kind": "success"
+    },
+    {
+      "at": 1787282516,
+      "card": "card-magician",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282516,
+      "card": "card-veil",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282516,
+      "card": "card-chariot",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282524,
+      "card": "card-high-priestess",
+      "detail": "dynamic final aggregation",
+      "kind": "success"
+    },
+    {
+      "at": 1787282531,
+      "card": "card-magician",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282531,
+      "card": "card-veil",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282531,
+      "card": "card-chariot",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282539,
+      "card": "card-high-priestess",
+      "detail": "dynamic final aggregation",
+      "kind": "success"
+    },
+    {
+      "at": 1787282547,
+      "card": "card-magician",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282547,
+      "card": "card-veil",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282547,
+      "card": "card-chariot",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282555,
+      "card": "card-high-priestess",
+      "detail": "dynamic final aggregation",
+      "kind": "success"
+    },
+    {
+      "at": 1787282631,
+      "card": "card-magician",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282631,
+      "card": "card-veil",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282631,
+      "card": "card-chariot",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282641,
+      "card": "card-high-priestess",
+      "detail": "dynamic final aggregation",
+      "kind": "success"
+    },
+    {
+      "at": 1787282651,
+      "card": "card-magician",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282651,
+      "card": "card-veil",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282651,
+      "card": "card-chariot",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282659,
+      "card": "card-high-priestess",
+      "detail": "dynamic final aggregation",
+      "kind": "success"
+    },
+    {
+      "at": 1787282666,
+      "card": "card-magician",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282666,
+      "card": "card-veil",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282666,
+      "card": "card-chariot",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282674,
+      "card": "card-high-priestess",
+      "detail": "dynamic final aggregation",
+      "kind": "success"
+    },
+    {
+      "at": 1787282687,
+      "card": "card-magician",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282687,
+      "card": "card-veil",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282687,
+      "card": "card-chariot",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282695,
+      "card": "card-high-priestess",
+      "detail": "dynamic final aggregation",
+      "kind": "success"
+    },
+    {
+      "at": 1787282713,
+      "card": "card-magician",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282713,
+      "card": "card-veil",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282713,
+      "card": "card-chariot",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282720,
+      "card": "card-high-priestess",
+      "detail": "dynamic final aggregation",
+      "kind": "success"
+    },
+    {
+      "at": 1787282729,
+      "card": "card-magician",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282729,
+      "card": "card-veil",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282729,
+      "card": "card-chariot",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282741,
+      "card": "card-high-priestess",
+      "detail": "dynamic final aggregation",
+      "kind": "success"
+    },
+    {
+      "at": 1787282762,
+      "card": "card-magician",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282762,
+      "card": "card-veil",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282762,
+      "card": "card-chariot",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282769,
+      "card": "card-high-priestess",
+      "detail": "dynamic final aggregation",
+      "kind": "success"
+    },
+    {
+      "at": 1787282776,
+      "card": "card-magician",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282776,
+      "card": "card-veil",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282776,
+      "card": "card-chariot",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282785,
+      "card": "card-high-priestess",
+      "detail": "dynamic final aggregation",
+      "kind": "success"
+    },
+    {
+      "at": 1787282792,
+      "card": "card-magician",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282792,
+      "card": "card-veil",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282792,
+      "card": "card-chariot",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282799,
+      "card": "card-high-priestess",
+      "detail": "dynamic final aggregation",
+      "kind": "success"
+    },
+    {
+      "at": 1787282866,
+      "card": "card-magician",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282866,
+      "card": "card-veil",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282866,
+      "card": "card-chariot",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282874,
+      "card": "card-high-priestess",
+      "detail": "dynamic final aggregation",
+      "kind": "success"
+    },
+    {
+      "at": 1787282881,
+      "card": "card-magician",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282881,
+      "card": "card-veil",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282881,
+      "card": "card-chariot",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282889,
+      "card": "card-high-priestess",
+      "detail": "dynamic final aggregation",
+      "kind": "success"
+    },
+    {
+      "at": 1787282898,
+      "card": "card-magician",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282898,
+      "card": "card-veil",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282898,
+      "card": "card-chariot",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282907,
+      "card": "card-high-priestess",
+      "detail": "dynamic final aggregation",
+      "kind": "success"
+    },
+    {
+      "at": 1787282916,
+      "card": "card-magician",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282916,
+      "card": "card-veil",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282916,
+      "card": "card-chariot",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282923,
+      "card": "card-high-priestess",
+      "detail": "dynamic final aggregation",
+      "kind": "success"
+    },
+    {
+      "at": 1787282930,
+      "card": "card-magician",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282930,
+      "card": "card-veil",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282930,
+      "card": "card-chariot",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282944,
+      "card": "card-high-priestess",
+      "detail": "dynamic final aggregation",
+      "kind": "success"
+    },
+    {
+      "at": 1787282953,
+      "card": "card-magician",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282953,
+      "card": "card-veil",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282953,
+      "card": "card-chariot",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282961,
+      "card": "card-high-priestess",
+      "detail": "dynamic final aggregation",
+      "kind": "success"
+    },
+    {
+      "at": 1787282974,
+      "card": "card-magician",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282974,
+      "card": "card-veil",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282974,
+      "card": "card-chariot",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282981,
+      "card": "card-high-priestess",
+      "detail": "dynamic final aggregation",
+      "kind": "success"
+    },
+    {
+      "at": 1787282988,
+      "card": "card-magician",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282988,
+      "card": "card-veil",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282988,
+      "card": "card-chariot",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787282995,
+      "card": "card-high-priestess",
+      "detail": "dynamic final aggregation",
+      "kind": "success"
+    },
+    {
+      "at": 1787283010,
+      "card": "card-magician",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787283010,
+      "card": "card-veil",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787283010,
+      "card": "card-chariot",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787283018,
+      "card": "card-high-priestess",
+      "detail": "dynamic final aggregation",
+      "kind": "success"
+    },
+    {
+      "at": 1787283146,
       "card": "card-hermit",
       "detail": "dynamic card/key agent report",
       "kind": "success"
     },
     {
-      "at": 1787273661,
-      "card": "card-high-priestess",
-      "detail": "dynamic card/key agent report",
-      "kind": "success"
-    },
-    {
-      "at": 1787273661,
+      "at": 1787283146,
       "card": "card-oracle",
       "detail": "dynamic card/key agent report",
       "kind": "success"
     },
     {
-      "at": 1787273668,
+      "at": 1787283146,
+      "card": "card-hierophant",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787283154,
+      "card": "card-high-priestess",
+      "detail": "dynamic final aggregation",
+      "kind": "success"
+    },
+    {
+      "at": 1787283190,
+      "card": "card-magician",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787283190,
+      "card": "card-veil",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787283190,
+      "card": "card-chariot",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787283197,
       "card": "card-high-priestess",
       "detail": "dynamic final aggregation",
       "kind": "success"
@@ -1352,5 +1886,5 @@
     "policy": "Only ready cards dispatch. Staged cards require explicit activation. Cooling keys are skipped. Verified specialists may run concurrently up to the configured cap; no account rotation or rate-limit bypass."
   },
   "schema_version": 1,
-  "updated_at": 1787273668
+  "updated_at": 1787283197
 }

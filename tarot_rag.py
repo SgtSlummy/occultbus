@@ -6,13 +6,16 @@ which lowers repeated-context token use without sending the whole knowledge base
 from __future__ import annotations
 
 import hashlib
+import re
 import sqlite3
 from pathlib import Path
 from typing import Iterable
 
 TEXT_SUFFIXES = {".md", ".txt", ".py", ".json", ".yaml", ".yml", ".toml", ".csv"}
 SENSITIVE_NAME_FRAGMENTS = {".env", "credential", "secret", "token", "oauth", "private", "id_rsa", "apikey", "api_key"}
-SENSITIVE_CONTENT_FRAGMENTS = {"client_secret", "api_key", "access_token", "refresh_token", "private_key", "password", "authorization"}
+SENSITIVE_CONTENT_FRAGMENTS = {"client_secret", "clientsecret", "api_key", "apikey", "access_token", "accesstoken", "refresh_token", "refreshtoken", "private_key", "privatekey", "password", "authorization"}
+SECRET_VALUE_RE = re.compile(r"(?:sk-[A-Za-z0-9_-]{12,}|ghp_[A-Za-z0-9]{12,}|github_pat_[A-Za-z0-9_]{12,}|nvapi-[A-Za-z0-9_-]{12,}|hf_[A-Za-z0-9]{12,}|AIza[A-Za-z0-9_-]{16,}|AKIA[0-9A-Z]{16}|(?:bearer|token)\s+[A-Za-z0-9._-]{16,}|\b[A-Za-z0-9_-]{40,}\b)", re.IGNORECASE)
+HIGH_ENTROPY_ASSIGNMENT_RE = re.compile(r"(?:[\"']\s*[:=]\s*[\"']?|\b(?:key|secret|token|password)\s*[=:]\s*)[A-Za-z0-9._-]{24,}", re.IGNORECASE)
 
 
 def is_safe_index_file(path: Path) -> bool:
@@ -62,13 +65,25 @@ def index_paths(db_path: Path, paths: Iterable[Path]) -> dict[str, int]:
     con = connect(db_path)
     added = changed = skipped = chunks_added = 0
     try:
-        for item in iter_files(paths):
+        roots = [Path(source).resolve() for source in paths]
+        # Reconcile previously indexed documents before scanning: a renamed/deleted
+        # source must not keep stale retrievable chunks.
+        for (stored_path,) in con.execute("SELECT path FROM documents").fetchall():
+            candidate = Path(stored_path)
+            relevant = any(root == candidate or (root.is_dir() and root in candidate.parents) for root in roots)
+            if relevant and (not candidate.is_file() or not is_safe_index_file(candidate)):
+                con.execute("DELETE FROM chunks WHERE path=?", (stored_path,))
+                con.execute("DELETE FROM documents WHERE path=?", (stored_path,))
+        for item in iter_files(roots):
             try:
                 raw = item.read_text(encoding="utf-8", errors="replace")
             except OSError:
                 skipped += 1
                 continue
-            if any(fragment in raw.lower() for fragment in SENSITIVE_CONTENT_FRAGMENTS):
+            if any(fragment in raw.lower() for fragment in SENSITIVE_CONTENT_FRAGMENTS) or SECRET_VALUE_RE.search(raw) or HIGH_ENTROPY_ASSIGNMENT_RE.search(raw):
+                # If a formerly permitted source becomes suspicious, purge its old chunks too.
+                con.execute("DELETE FROM chunks WHERE path=?", (str(item),))
+                con.execute("DELETE FROM documents WHERE path=?", (str(item),))
                 skipped += 1
                 continue
             digest = hashlib.sha256(raw.encode("utf-8")).hexdigest()

@@ -10,6 +10,8 @@ dist/
 # Runtime state and generated reports
 rag.sqlite3
 rag.sqlite3-*
+occultbus_api_key.txt
+*.spec
 provider_verification.json
 combination_analysis.json
 combination_matrix.csv

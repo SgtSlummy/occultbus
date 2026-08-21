@@ -22,18 +22,21 @@ dependencies = []
 
 [project.optional-dependencies]
 mcp = ["mcp"]
-dev = ["build"]
+desktop = ["pyinstaller>=6.0"]
+dev = ["build", "pyinstaller>=6.0"]
 
 [project.scripts]
 occultbus = "occultbus.cli:main"
+occultbus-gui = "occultbus_ui:main"
+occultbus-api = "occultbus_api:main"
 occultbus-mcp = "tarot_mcp:main"
 
 [tool.setuptools]
-py-modules = ["tarot_router", "tarot_rag", "tarot_moa", "tarot_agents", "solomons_keys", "tarot_mcp"]
+py-modules = ["tarot_router", "tarot_rag", "tarot_moa", "tarot_agents", "solomons_keys", "tarot_mcp", "occultbus_ui", "occultbus_api"]
 include-package-data = true
 
 [tool.setuptools.packages.find]
 include = ["occultbus*"]
 
 [tool.setuptools.package-data]
-occultbus = ["data/*.json", "data/knowledge/*.md"]
+occultbus = ["data/*.json", "data/knowledge/*.md", "data/hermes_plugin/model-providers/occultbus/*.py", "data/hermes_plugin/model-providers/occultbus/*.yaml"]

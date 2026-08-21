@@ -41,6 +41,36 @@ class TarotRagMoATests(unittest.TestCase):
             self.assertEqual(0, result["added"])
             self.assertEqual([], tarot_rag.retrieve(db, "client secret", limit=5, char_budget=500))
 
+    def test_camelcase_sensitive_content_is_never_indexed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            secret = root / "export.json"
+            secret.write_text('{"clientSecret":"sk-abc1234567890123456789"}', encoding="utf-8")
+            db = root / "rag.sqlite3"
+            result = tarot_rag.index_paths(db, [secret])
+            self.assertEqual(0, result["added"])
+
+    def test_common_provider_key_shapes_are_never_indexed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name, value in [("google.txt", "AIzaSyA12345678901234567890"), ("aws.txt", "AKIA1234567890ABCDEF"), ("generic.txt", "A" * 40)]:
+                source = root / name
+                source.write_text(value, encoding="utf-8")
+                result = tarot_rag.index_paths(root / (name + ".sqlite3"), [source])
+                self.assertEqual(0, result["added"])
+
+    def test_renamed_sensitive_source_is_purged(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "notes.txt"
+            source.write_text("ordinary content", encoding="utf-8")
+            db = root / "rag.sqlite3"
+            tarot_rag.index_paths(db, [root])
+            self.assertEqual(1, tarot_rag.stats(db)["documents"])
+            source.rename(root / "oauth_credentials.txt")
+            tarot_rag.index_paths(db, [root])
+            self.assertEqual(0, tarot_rag.stats(db)["documents"])
+
     def test_context_moa_selects_ready_specialist_only(self):
         deck = router.load_deck(Path(__file__).with_name("deck.json"))
         outcome = tarot_moa.plan(deck, "Implement and test Python code", [])

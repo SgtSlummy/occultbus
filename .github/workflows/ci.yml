@@ -15,7 +15,7 @@ jobs:
       - name: Install package with MCP support
         run: python -m pip install '.[mcp]'
       - name: Compile
-        run: python -m py_compile tarot_router.py tarot_rag.py tarot_moa.py tarot_agents.py solomons_keys.py tarot_mcp.py occultbus/cli.py
+        run: python -m py_compile tarot_router.py tarot_rag.py tarot_moa.py tarot_agents.py solomons_keys.py tarot_mcp.py occultbus_ui.py occultbus_api.py occultbus/cli.py
       - name: Test
         run: python -m unittest -v
       - name: Validate deck

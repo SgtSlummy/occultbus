@@ -37,6 +37,20 @@ Use a named state directory when desired:
 occultbus --home C:/Users/you/OccultBus-State agents --registry
 ```
 
+## Desktop application and local API
+
+```bash
+# Desktop UI (provider references only; no API-key input field)
+occultbus-gui
+
+# Local OpenAI-compatible gateway
+occultbus-api --home ~/.occultbus --host 127.0.0.1 --port 8787
+```
+
+The desktop UI has Dashboard, Providers, Tarot Agents, and Route Planner tabs. The Providers tab adds only a provider ID, model, adapter, and environment-variable reference; it never stores a credential value.
+
+The local API creates an `occultbus_api_key.txt` only in the application state directory. Configure Hermes or another OpenAI-compatible client with that local key via an environment variable, not a Git-tracked config value. The included `hermes_plugin/model-providers/occultbus/` template registers a local provider profile for Hermes installations.
+
 ## Development
 
 ```bash

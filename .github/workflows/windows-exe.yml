@@ -1,0 +1,26 @@
+name: Windows Executable
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+jobs:
+  build-windows-exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install desktop application dependencies
+        run: python -m pip install ".[desktop,mcp]"
+      - name: Test application
+        run: python -m unittest -v
+      - name: Build OccultBus.exe
+        run: pyinstaller --noconfirm --clean --onefile --collect-data occultbus --name OccultBus occultbus_ui.py
+      - name: Upload Windows executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: OccultBus-Windows
+          path: dist/OccultBus.exe
