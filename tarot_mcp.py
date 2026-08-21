@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import os
 import sys
 from pathlib import Path
 from typing import Any
@@ -12,14 +13,14 @@ from mcp.server import Server
 from mcp.server.stdio import stdio_server
 import mcp.types as types
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(os.environ.get("OCCULTBUS_HOME", str(Path(__file__).resolve().parent)))
 sys.path.insert(0, str(ROOT))
 import tarot_router as router
 
 DECK_PATH = ROOT / "deck.json"
 RAG_DB = ROOT / "rag.sqlite3"
 KEYS_PATH = ROOT / "solomons_keys.json"
-WARDEN_ENV = Path(r"C:\Users\Hermes\AppData\Local\hermes\profiles\warden\.env")
+WARDEN_ENV = Path(os.environ.get("OCCULTBUS_ENV_PATH", str(ROOT / ".env")))
 
 
 def text_result(payload: Any, error: bool = False) -> types.CallToolResult:

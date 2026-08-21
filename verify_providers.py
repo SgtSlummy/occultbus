@@ -1,5 +1,6 @@
 """Verify dynamic Solomon LLM keys without static Tarot-card pairing or secret exposure."""
 import json
+import os
 import subprocess
 import urllib.request
 from pathlib import Path
@@ -7,7 +8,7 @@ from pathlib import Path
 import tarot_router as router
 
 ROOT = Path(__file__).resolve().parent
-ENV_PATH = Path(r"C:\Users\Hermes\AppData\Local\hermes\profiles\warden\.env")
+ENV_PATH = Path(os.environ.get("OCCULTBUS_ENV_PATH", str(ROOT / ".env")))
 OUT = ROOT / "provider_verification.json"
 
 

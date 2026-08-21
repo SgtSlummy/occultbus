@@ -11,6 +11,13 @@ from pathlib import Path
 from typing import Iterable
 
 TEXT_SUFFIXES = {".md", ".txt", ".py", ".json", ".yaml", ".yml", ".toml", ".csv"}
+SENSITIVE_NAME_FRAGMENTS = {".env", "credential", "secret", "token", "oauth", "private", "id_rsa", "apikey", "api_key"}
+
+
+def is_safe_index_file(path: Path) -> bool:
+    """Reject likely credential material even when a caller supplied it directly."""
+    name = path.name.lower()
+    return not any(fragment in name for fragment in SENSITIVE_NAME_FRAGMENTS)
 
 
 def connect(db_path: Path) -> sqlite3.Connection:
@@ -42,11 +49,11 @@ def chunk_text(text: str, size: int = 900, overlap: int = 120) -> list[str]:
 def iter_files(paths: Iterable[Path]) -> Iterable[Path]:
     for source in paths:
         source = source.resolve()
-        if source.is_file() and source.suffix.lower() in TEXT_SUFFIXES:
+        if source.is_file() and source.suffix.lower() in TEXT_SUFFIXES and is_safe_index_file(source):
             yield source
         elif source.is_dir():
             for item in source.rglob("*"):
-                if item.is_file() and item.suffix.lower() in TEXT_SUFFIXES and "__pycache__" not in item.parts and ".git" not in item.parts:
+                if item.is_file() and item.suffix.lower() in TEXT_SUFFIXES and is_safe_index_file(item) and "__pycache__" not in item.parts and ".git" not in item.parts:
                     yield item
 
 

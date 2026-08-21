@@ -80,7 +80,7 @@ def validate(deck: dict[str, Any]) -> list[str]:
 
 def parse_env(path: Path | None) -> dict[str, str]:
     values = dict(os.environ)
-    if not path:
+    if not path or not path.is_file():
         return values
     for raw in path.read_text(encoding="utf-8", errors="replace").splitlines():
         line = raw.strip()
