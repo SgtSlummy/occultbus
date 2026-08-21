@@ -1,0 +1,23 @@
+{
+  "manifest_version": 1,
+  "generated_at": "2026-08-21T15:00:00Z",
+  "sources": [
+    {"name": "vllm", "url": "https://github.com/vllm-project/vllm", "role": "provider_adapter", "integration_mode": "optional_dependency", "priority": "high", "notes": "Adapter for high-throughput local inference"},
+    {"name": "gptcache", "url": "https://github.com/zilliztech/gptcache", "role": "cache_design", "integration_mode": "adapter", "priority": "high", "notes": "Exact and semantic cache patterns"},
+    {"name": "llmlingua", "url": "https://github.com/microsoft/llmlingua", "role": "compression", "integration_mode": "adapter", "priority": "high", "notes": "Prompt compression and distillation"},
+    {"name": "outlines", "url": "https://github.com/dottxt-ai/outlines", "role": "structured_output", "integration_mode": "adapter", "priority": "medium", "notes": "Schema-constrained output"},
+    {"name": "ragflow", "url": "https://github.com/infiniflow/ragflow", "role": "rag_pipeline", "integration_mode": "design_reference", "priority": "high", "notes": "RAG pipeline patterns"},
+    {"name": "oh-my-hermes", "url": "https://github.com/rlaope/oh-my-hermes", "role": "hermes_integration", "integration_mode": "design_reference", "priority": "high", "notes": "Direct Hermes ecosystem reference"},
+    {"name": "browser", "url": "https://github.com/lightpanda-io/browser", "role": "mcp_browser", "integration_mode": "optional_dependency", "priority": "medium", "notes": "Browser automation via MCP"},
+    {"name": "public-apis", "url": "https://github.com/public-apis/public-apis", "role": "api_catalog", "integration_mode": "optional_dependency", "priority": "medium", "notes": "Tool catalog for agent tools"},
+    {"name": "crewAI", "url": "https://github.com/crewAIInc/crewAI", "role": "agent_orchestration", "integration_mode": "optional_dependency", "priority": "medium", "notes": "Multi-agent orchestration"},
+    {"name": "opennews-mcp", "url": "https://github.com/6551Team/opennews-mcp", "role": "mcp_server", "integration_mode": "design_reference", "priority": "medium", "notes": "MCP server patterns"},
+    {"name": "haiku.rag", "url": "https://github.com/ggozad/haiku.rag", "role": "rag_implementation", "integration_mode": "optional_dependency", "priority": "medium", "notes": "Lightweight RAG patterns"},
+    {"name": "Agent-Reach", "url": "https://github.com/Panniantong/Agent-Reach", "role": "agent_orchestration", "integration_mode": "design_reference", "priority": "low", "notes": "Multi-agent coordination patterns"}
+  ],
+  "integration_strategy": {
+    "priority_order": ["provider_adapter", "cache_design", "compression", "rag_pipeline", "hermes_integration", "mcp_browser", "api_catalog", "agent_orchestration", "rag_implementation", "structured_output"],
+    "optional": ["vllm", "gptcache", "llmlingua", "ragflow", "haiku.rag", "browser", "public-apis", "crewAI"],
+    "design_only": ["oh-my-hermes", "Agent-Reach"]
+  }
+}
