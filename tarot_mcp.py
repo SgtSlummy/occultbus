@@ -33,7 +33,7 @@ def tools() -> list[types.Tool]:
             name="tarot_router_plan",
             description=(
                 "Mandatory first step before proposing multi-provider, delegated, or provider-changing work. "
-                "Returns Tarot Router's safe, strictly sequential card plan. It never dispatches providers, "
+                "Returns Tarot Router's baseline card eligibility plan. It never dispatches providers, "
                 "creates accounts, or bypasses rate limits."
             ),
             inputSchema={"type": "object", "properties": {"prompt": {"type": "string", "description": "Task to route"}}, "required": ["prompt"]},
@@ -42,7 +42,7 @@ def tools() -> list[types.Tool]:
             name="tarot_router_moa_plan",
             description=(
                 "Context-aware MoA plan. Retrieves a bounded local RAG context, scores ready specialist cards by task fit, "
-                "and returns the sequential specialist-to-Codex route. Read-only: it does not dispatch models."
+                "and returns the bounded-parallel specialist-to-Codex route. Read-only: it does not dispatch models."
             ),
             inputSchema={"type": "object", "properties": {"prompt": {"type": "string"}, "budget": {"type": "integer", "minimum": 256, "maximum": 8000}}, "required": ["prompt"]},
         ),
@@ -167,5 +167,10 @@ async def serve() -> None:
         await server.run(read_stream, write_stream, server.create_initialization_options())
 
 
-if __name__ == "__main__":
+def main() -> int:
     asyncio.run(serve())
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

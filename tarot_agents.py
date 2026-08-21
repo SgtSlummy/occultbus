@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import time
 from pathlib import Path
 from typing import Any
 
@@ -72,8 +73,10 @@ def score(capabilities: set[str], target: set[str]) -> int:
 def dynamic_assignments(deck: dict[str, Any], prompt: str, keys: dict[str, Any], max_agents: int = 20) -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, Any]]:
     wanted = task_capabilities(prompt)
     verified = verification_status()
+    now = time.time()
+    cooldowns = deck.get("key_cooldowns", {})
     reserve = deck.get("agents", {}).get("reserve_aggregator_key", "key-codex-oauth")
-    handles = [handle for handle in keys["handles"] if verified.get(handle["id"]) == "verified"]
+    handles = [handle for handle in keys["handles"] if verified.get(handle["id"]) == "verified" and float(cooldowns.get(handle["id"], 0)) <= now]
     usable = [handle for handle in handles if handle["id"] != reserve]
     cards = load_cards()
     aggregator_card = max(cards, key=lambda card: score(set(card["capabilities"]), {"strategy", "synthesis", "reasoning"}))

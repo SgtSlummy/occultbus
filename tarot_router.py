@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tarot Router: Warden-designed sequential provider-deck component."""
+"""Tarot Router: Warden-designed provider deck with bounded parallel specialists."""
 from __future__ import annotations
 
 import argparse
@@ -135,6 +135,13 @@ def cooldown(deck: dict[str, Any], card_id: str, seconds: int, reason: str) -> N
     log_event(deck, "cooldown", card_id, reason)
 
 
+def cooldown_key(deck: dict[str, Any], key_handle: str, seconds: int, reason: str) -> None:
+    """Persist a provider-key cooldown so dynamic matching cannot immediately retry it."""
+    cooldowns = deck.setdefault("key_cooldowns", {})
+    cooldowns[key_handle] = int(time.time()) + seconds
+    log_event(deck, "key_cooldown", key_handle, reason)
+
+
 def http_json(url: str, headers: dict[str, str] | None = None, payload: dict[str, Any] | None = None) -> tuple[int, dict[str, Any]]:
     data = json.dumps(payload).encode("utf-8") if payload is not None else None
     request = urllib.request.Request(url, data=data, headers=headers or {})
@@ -215,11 +222,11 @@ def build_contextual_prompt(prompt: str, rag_items: list[dict[str, str]]) -> str
     return f"Task:\n{prompt}\n\nRelevant local context (use only when applicable):\n{context}"
 
 
-def execute(deck: dict[str, Any], prompt: str, env: dict[str, str], deck_path: Path, rag_items: list[dict[str, str]] | None = None, max_agents: int = 20) -> dict[str, Any]:
+def execute(deck: dict[str, Any], prompt: str, env: dict[str, str], deck_path: Path, rag_items: list[dict[str, str]] | None = None, max_agents: int = 20, keys_path: Path = DEFAULT_KEYS) -> dict[str, Any]:
     """Run RAG-selected Tarot agent cards against dynamically chosen LLM keys."""
     rag_items = rag_items or []
     contextual_prompt = build_contextual_prompt(prompt, rag_items)
-    keys = solomons_keys.load(DEFAULT_KEYS)
+    keys = solomons_keys.load(keys_path)
     agent_plan = tarot_agents.plan(deck, prompt, rag_items, keys, max_agents=max_agents)
     assignments = agent_plan["dynamic_assignments"]
     reports: list[dict[str, str]] = []
@@ -257,7 +264,7 @@ def execute(deck: dict[str, Any], prompt: str, env: dict[str, str], deck_path: P
                 reports.append({"agent_card": assignment["agent_card"], "agent_title": assignment["agent_title"], "llm_key": assignment["llm_key"], "output": detail})
                 log_event(deck, "success", assignment["agent_card"], "dynamic card/key agent report")
             else:
-                log_event(deck, "cooldown", assignment["agent_card"], detail)
+                cooldown_key(deck, assignment["llm_key"], 60 if detail == "HTTP 429" else 30, detail)
 
     final: dict[str, Any] = {"reports": reports, "partial": True, "dynamic_agent_plan": agent_plan, "rag": {"snippets": len(rag_items), "characters": sum(len(item["excerpt"]) for item in rag_items)}}
     aggregator = agent_plan.get("aggregator")
@@ -324,7 +331,7 @@ def main(argv: list[str] | None = None) -> int:
     route = sub.add_parser("route")
     route.add_argument("--prompt", required=True)
     route.add_argument("--execute", action="store_true", help="Make live provider calls; default is dry-run")
-    route.add_argument("--max-agents", type=int, default=3, help="Maximum concurrent ready specialists (1-3 by deck policy)")
+    route.add_argument("--max-agents", type=int, default=20, help="Maximum concurrent ready specialists (1-20 by deck policy)")
     route.add_argument("--no-rag", action="store_true", help="Do not retrieve local context for this route")
     cool = sub.add_parser("cooldown")
     cool_sub = cool.add_subparsers(dest="cool_command", required=True)
@@ -376,7 +383,7 @@ def main(argv: list[str] | None = None) -> int:
     agent_plan = tarot_agents.plan(deck, args.prompt, rag_items, solomons_keys.load(args.keys))
     if not args.execute:
         print(json.dumps({"mode": "dry-run", "moa": moa, "agents": agent_plan, "sequential_plan": plan(deck)}, indent=2)); return 0
-    print(json.dumps(execute(deck, args.prompt, parse_env(args.env), args.deck, rag_items, max_agents=max(1, args.max_agents)), indent=2)); return 0
+    print(json.dumps(execute(deck, args.prompt, parse_env(args.env), args.deck, rag_items, max_agents=max(1, args.max_agents), keys_path=args.keys), indent=2)); return 0
 
 
 if __name__ == "__main__":

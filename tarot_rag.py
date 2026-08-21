@@ -12,6 +12,7 @@ from typing import Iterable
 
 TEXT_SUFFIXES = {".md", ".txt", ".py", ".json", ".yaml", ".yml", ".toml", ".csv"}
 SENSITIVE_NAME_FRAGMENTS = {".env", "credential", "secret", "token", "oauth", "private", "id_rsa", "apikey", "api_key"}
+SENSITIVE_CONTENT_FRAGMENTS = {"client_secret", "api_key", "access_token", "refresh_token", "private_key", "password", "authorization"}
 
 
 def is_safe_index_file(path: Path) -> bool:
@@ -65,6 +66,9 @@ def index_paths(db_path: Path, paths: Iterable[Path]) -> dict[str, int]:
             try:
                 raw = item.read_text(encoding="utf-8", errors="replace")
             except OSError:
+                skipped += 1
+                continue
+            if any(fragment in raw.lower() for fragment in SENSITIVE_CONTENT_FRAGMENTS):
                 skipped += 1
                 continue
             digest = hashlib.sha256(raw.encode("utf-8")).hexdigest()

@@ -26,9 +26,10 @@ dev = ["build"]
 
 [project.scripts]
 occultbus = "occultbus.cli:main"
+occultbus-mcp = "tarot_mcp:main"
 
 [tool.setuptools]
-py-modules = ["tarot_router", "tarot_rag", "tarot_moa", "tarot_agents", "solomons_keys"]
+py-modules = ["tarot_router", "tarot_rag", "tarot_moa", "tarot_agents", "solomons_keys", "tarot_mcp"]
 include-package-data = true
 
 [tool.setuptools.packages.find]

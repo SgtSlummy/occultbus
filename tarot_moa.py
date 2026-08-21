@@ -58,6 +58,6 @@ def plan(deck: dict[str, Any], prompt: str, rag_items: list[dict[str, str]]) -> 
         "orchestrator": deck["routing"]["orchestrator_card"],
         "specialists": [card["id"] for card in selected],
         "aggregator": deck["routing"]["aggregator_card"],
-        "dispatch": "sequential",
+        "dispatch": "parallel-ready-specialists",
         "selection_reason": "ready cards ranked by task-capability overlap; staged and cooling cards excluded",
     }

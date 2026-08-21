@@ -1326,7 +1326,7 @@
     }
   ],
   "moa": {
-    "dispatch": "sequential",
+    "dispatch": "parallel-ready-specialists",
     "enabled": true,
     "max_candidates": 3,
     "rag": {
@@ -1347,9 +1347,9 @@
   },
   "routing": {
     "aggregator_card": "high-priestess-codex",
-    "dispatch": "sequential",
+    "dispatch": "parallel-ready-specialists",
     "orchestrator_card": "seeker-ollama",
-    "policy": "Only ready cards dispatch. Staged cards require explicit activation. Cooling cards are skipped. No account rotation or rate-limit bypass."
+    "policy": "Only ready cards dispatch. Staged cards require explicit activation. Cooling keys are skipped. Verified specialists may run concurrently up to the configured cap; no account rotation or rate-limit bypass."
   },
   "schema_version": 1,
   "updated_at": 1787273668

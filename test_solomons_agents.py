@@ -1,4 +1,5 @@
 import json
+import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -38,6 +39,25 @@ class SolomonKeysAndAgentsTests(unittest.TestCase):
         self.assertNotIn(result["aggregator"]["agent_card"], {pair["agent_card"] for pair in result["dynamic_assignments"]})
         self.assertTrue(all(pair["agent_card"].startswith("card-") for pair in result["dynamic_assignments"]))
         self.assertTrue(all(pair["llm_key"].startswith("key-") for pair in result["dynamic_assignments"]))
+    def test_cooling_key_is_excluded_from_dynamic_matching(self):
+        deck = dict(self.deck)
+        deck["key_cooldowns"] = {"key-nvidia-nim": 4102444800}
+        verified = {"key-codex-oauth": "verified", "key-nvidia-nim": "verified", "key-nous-oauth": "verified", "key-local-ollama": "verified"}
+        with patch.object(tarot_agents, "verification_status", return_value=verified):
+            result = tarot_agents.plan(deck, "Implement Python code", [], self.keys)
+        self.assertNotIn("key-nvidia-nim", {item["llm_key"] for item in result["dynamic_assignments"]})
+
+    def test_execute_uses_explicit_keys_manifest(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            key_path = Path(tmp) / "keys.json"
+            key_path.write_text(json.dumps(self.keys), encoding="utf-8")
+            deck_path = Path(tmp) / "deck.json"
+            deck_path.write_text(json.dumps(self.deck), encoding="utf-8")
+            plan = {"dynamic_assignments": [], "aggregator": None}
+            with patch.object(tarot_agents, "plan", return_value=plan) as mocked:
+                result = router.execute(self.deck, "test", {}, deck_path, [], keys_path=key_path)
+            self.assertTrue(result["partial"])
+            self.assertEqual(self.keys, mocked.call_args.args[3])
 
 
 if __name__ == "__main__":
