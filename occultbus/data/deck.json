@@ -1,0 +1,1356 @@
+{
+  "agents": {
+    "agent_cards_file": "tarot_agent_cards.json",
+    "enabled": true,
+    "identity_rule": "Tarot cards are agent personas. Solomon's Keys are LLM/provider handles. RAG selects pairings per task; no static card/key pairing exists.",
+    "key_layer": "solomons_keys.json",
+    "max_parallel_specialists": 20,
+    "mode": "dynamic-rag-match",
+    "policy": "Provider-bound key handles only; no secret values, account rotation, or automatic activation.",
+    "reserve_aggregator_key": "key-codex-oauth",
+    "stages": [
+      "seeker_rag_preflight",
+      "parallel_ready_specialists",
+      "codex_aggregation"
+    ]
+  },
+  "cards": [
+    {
+      "arcana": "primary",
+      "capabilities": [
+        "aggregation",
+        "coding",
+        "reasoning"
+      ],
+      "cooldown_until": 0,
+      "description": "Synthesizes sequential candidate reports into the final answer.",
+      "id": "high-priestess-codex",
+      "model": "gpt-5.6-terra",
+      "profile": "warden",
+      "provider": "openai-codex",
+      "rate_limit_hint": "subscription/provider managed",
+      "role": "final_aggregator",
+      "state": "ready",
+      "title": "The High Priestess",
+      "transport": "hermes"
+    },
+    {
+      "arcana": "primary",
+      "capabilities": [
+        "coding",
+        "reasoning",
+        "research"
+      ],
+      "cooldown_until": 0,
+      "description": "Verified NVIDIA NIM free-endpoint candidate.",
+      "id": "star-nvidia-nim",
+      "model": "nvidia/nemotron-3-super-120b-a12b",
+      "provider": "nvidia",
+      "rate_limit_hint": "40 requests/minute free tier",
+      "required_env": [
+        "NVIDIA_API_KEY"
+      ],
+      "role": "candidate",
+      "state": "ready",
+      "title": "The Star",
+      "transport": "nvidia"
+    },
+    {
+      "arcana": "primary",
+      "capabilities": [
+        "coding",
+        "reasoning",
+        "creative"
+      ],
+      "cooldown_until": 0,
+      "description": "Nous free-catalog candidate held ready for explicit activation.",
+      "id": "sun-nous-free",
+      "model": "upstage/solar-pro4:free",
+      "profile": "warden",
+      "provider": "nous",
+      "rate_limit_hint": "activate after a direct model verification",
+      "role": "candidate",
+      "state": "staged",
+      "title": "The Sun",
+      "transport": "hermes"
+    },
+    {
+      "arcana": "minor",
+      "capabilities": [
+        "routing",
+        "retrieval",
+        "scouting"
+      ],
+      "cooldown_until": 0,
+      "description": "Local deterministic deck maintainer and provider-scout assistant. It may assess and stage cards, never create accounts or evade limits.",
+      "endpoint": "http://127.0.0.1:11434",
+      "id": "seeker-ollama",
+      "model": "llama3.2:latest",
+      "provider": "local-ollama",
+      "role": "orchestrator_and_provider_scout",
+      "state": "ready",
+      "title": "The Seeker",
+      "transport": "ollama"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged card; activate only with a legitimately provisioned OpenRouter key.",
+      "id": "magician-openrouter",
+      "model": "openai/gpt-oss-120b",
+      "provider": "openrouter",
+      "required_env": [
+        "OPENROUTER_API_KEY"
+      ],
+      "role": "candidate",
+      "state": "staged",
+      "title": "The Magician",
+      "transport": "hermes"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged card; activate only with a legitimately provisioned DeepSeek key.",
+      "id": "hermit-deepseek",
+      "model": "deepseek-chat",
+      "provider": "deepseek",
+      "required_env": [
+        "DEEPSEEK_API_KEY"
+      ],
+      "role": "candidate",
+      "state": "staged",
+      "title": "The Hermit",
+      "transport": "hermes"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged Google Gemini card.",
+      "id": "moon-gemini",
+      "model": "gemini-2.5-flash",
+      "provider": "gemini",
+      "required_env": [
+        "GOOGLE_API_KEY"
+      ],
+      "role": "candidate",
+      "state": "staged",
+      "title": "The Moon",
+      "transport": "hermes"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged Groq card.",
+      "id": "chariot-groq",
+      "model": "llama-3.3-70b-versatile",
+      "provider": "groq",
+      "required_env": [
+        "GROQ_API_KEY"
+      ],
+      "role": "candidate",
+      "state": "staged",
+      "title": "The Chariot",
+      "transport": "custom"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "Big Pickle",
+      "id": "zen-big-pickle",
+      "model": "Big Pickle",
+      "provider": "stealth",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 Big Pickle",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "Claude Fable 5",
+      "id": "zen-claude-fable-5",
+      "model": "Claude Fable 5",
+      "provider": "anthropic",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 Claude Fable 5",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "Claude Haiku 4.5",
+      "id": "zen-claude-haiku-4-5",
+      "model": "Claude Haiku 4.5",
+      "provider": "anthropic",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 Claude Haiku 4.5",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "Claude Opus 4.5",
+      "id": "zen-claude-opus-4-5",
+      "model": "Claude Opus 4.5",
+      "provider": "anthropic",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 Claude Opus 4.5",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "Claude Opus 4.6",
+      "id": "zen-claude-opus-4-6",
+      "model": "Claude Opus 4.6",
+      "provider": "anthropic",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 Claude Opus 4.6",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "Claude Opus 4.7",
+      "id": "zen-claude-opus-4-7",
+      "model": "Claude Opus 4.7",
+      "provider": "anthropic",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 Claude Opus 4.7",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "Claude Opus 4.8",
+      "id": "zen-claude-opus-4-8",
+      "model": "Claude Opus 4.8",
+      "provider": "anthropic",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 Claude Opus 4.8",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "Claude Opus 5",
+      "id": "zen-claude-opus-5",
+      "model": "Claude Opus 5",
+      "provider": "anthropic",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 Claude Opus 5",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "Claude Sonnet 4",
+      "id": "zen-claude-sonnet-4",
+      "model": "Claude Sonnet 4",
+      "provider": "anthropic",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 Claude Sonnet 4",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "Claude Sonnet 4.5",
+      "id": "zen-claude-sonnet-4-5",
+      "model": "Claude Sonnet 4.5",
+      "provider": "anthropic",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 Claude Sonnet 4.5",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "Claude Sonnet 4.6",
+      "id": "zen-claude-sonnet-4-6",
+      "model": "Claude Sonnet 4.6",
+      "provider": "anthropic",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 Claude Sonnet 4.6",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "Claude Sonnet 5",
+      "id": "zen-claude-sonnet-5",
+      "model": "Claude Sonnet 5",
+      "provider": "anthropic",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 Claude Sonnet 5",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "GPT 5",
+      "id": "zen-gpt-5",
+      "model": "GPT 5",
+      "provider": "openai",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 GPT 5",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "GPT 5 Codex",
+      "id": "zen-gpt-5-codex",
+      "model": "GPT 5 Codex",
+      "provider": "openai",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 GPT 5 Codex",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "GPT 5 Nano",
+      "id": "zen-gpt-5-nano",
+      "model": "GPT 5 Nano",
+      "provider": "openai",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 GPT 5 Nano",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "GPT 5.1",
+      "id": "zen-gpt-5-1",
+      "model": "GPT 5.1",
+      "provider": "openai",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 GPT 5.1",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "GPT 5.1 Codex",
+      "id": "zen-gpt-5-1-codex",
+      "model": "GPT 5.1 Codex",
+      "provider": "openai",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 GPT 5.1 Codex",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "GPT 5.1 Codex Max",
+      "id": "zen-gpt-5-1-codex-max",
+      "model": "GPT 5.1 Codex Max",
+      "provider": "openai",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 GPT 5.1 Codex Max",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "GPT 5.1 Codex Mini",
+      "id": "zen-gpt-5-1-codex-mini",
+      "model": "GPT 5.1 Codex Mini",
+      "provider": "openai",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 GPT 5.1 Codex Mini",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "GPT 5.2",
+      "id": "zen-gpt-5-2",
+      "model": "GPT 5.2",
+      "provider": "openai",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 GPT 5.2",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "GPT 5.2 Codex",
+      "id": "zen-gpt-5-2-codex",
+      "model": "GPT 5.2 Codex",
+      "provider": "openai",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 GPT 5.2 Codex",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "GPT 5.3 Codex",
+      "id": "zen-gpt-5-3-codex",
+      "model": "GPT 5.3 Codex",
+      "provider": "openai",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 GPT 5.3 Codex",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "GPT 5.3 Codex Spark",
+      "id": "zen-gpt-5-3-codex-spark",
+      "model": "GPT 5.3 Codex Spark",
+      "provider": "openai",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 GPT 5.3 Codex Spark",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "GPT 5.4",
+      "id": "zen-gpt-5-4",
+      "model": "GPT 5.4",
+      "provider": "openai",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 GPT 5.4",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "GPT 5.4 Mini",
+      "id": "zen-gpt-5-4-mini",
+      "model": "GPT 5.4 Mini",
+      "provider": "openai",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 GPT 5.4 Mini",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "GPT 5.4 Nano",
+      "id": "zen-gpt-5-4-nano",
+      "model": "GPT 5.4 Nano",
+      "provider": "openai",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 GPT 5.4 Nano",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "GPT 5.4 Pro",
+      "id": "zen-gpt-5-4-pro",
+      "model": "GPT 5.4 Pro",
+      "provider": "openai",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 GPT 5.4 Pro",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "GPT 5.5",
+      "id": "zen-gpt-5-5",
+      "model": "GPT 5.5",
+      "provider": "openai",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 GPT 5.5",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "GPT 5.5 Pro",
+      "id": "zen-gpt-5-5-pro",
+      "model": "GPT 5.5 Pro",
+      "provider": "openai",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 GPT 5.5 Pro",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "GPT 5.6 Luna",
+      "id": "zen-gpt-5-6-luna",
+      "model": "GPT 5.6 Luna",
+      "provider": "openai",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 GPT 5.6 Luna",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "GPT 5.6 Sol",
+      "id": "zen-gpt-5-6-sol",
+      "model": "GPT 5.6 Sol",
+      "provider": "openai",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 GPT 5.6 Sol",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "GPT 5.6 Terra",
+      "id": "zen-gpt-5-6-terra",
+      "model": "GPT 5.6 Terra",
+      "provider": "openai",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 GPT 5.6 Terra",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "Gemini 3 Flash",
+      "id": "zen-gemini-3-flash",
+      "model": "Gemini 3 Flash",
+      "provider": "google",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 Gemini 3 Flash",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "Gemini 3.1 Pro",
+      "id": "zen-gemini-3-1-pro",
+      "model": "Gemini 3.1 Pro",
+      "provider": "google",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 Gemini 3.1 Pro",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "Gemini 3.5 Flash",
+      "id": "zen-gemini-3-5-flash",
+      "model": "Gemini 3.5 Flash",
+      "provider": "google",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 Gemini 3.5 Flash",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "Gemini 3.5 Flash Lite",
+      "id": "zen-gemini-3-5-flash-lite",
+      "model": "Gemini 3.5 Flash Lite",
+      "provider": "google",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 Gemini 3.5 Flash Lite",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "Gemini 3.6 Flash",
+      "id": "zen-gemini-3-6-flash",
+      "model": "Gemini 3.6 Flash",
+      "provider": "google",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 Gemini 3.6 Flash",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "Gemini 3.7 Flash",
+      "id": "zen-gemini-3-7-flash",
+      "model": "Gemini 3.7 Flash",
+      "provider": "google",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 Gemini 3.7 Flash",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "DeepSeek V4 Flash",
+      "id": "zen-deepseek-v4-flash",
+      "model": "DeepSeek V4 Flash",
+      "provider": "deepseek",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 DeepSeek V4 Flash",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "DeepSeek V4 Flash Free",
+      "id": "zen-deepseek-v4-flash-free",
+      "model": "DeepSeek V4 Flash Free",
+      "provider": "deepseek",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 DeepSeek V4 Flash Free",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "DeepSeek V4 Pro",
+      "id": "zen-deepseek-v4-pro",
+      "model": "DeepSeek V4 Pro",
+      "provider": "deepseek",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 DeepSeek V4 Pro",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "GLM 5",
+      "id": "zen-glm-5",
+      "model": "GLM 5",
+      "provider": "zai",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 GLM 5",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "GLM 5.1",
+      "id": "zen-glm-5-1",
+      "model": "GLM 5.1",
+      "provider": "zai",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 GLM 5.1",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "GLM 5.2",
+      "id": "zen-glm-5-2",
+      "model": "GLM 5.2",
+      "provider": "zai",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 GLM 5.2",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "Kimi K2.5",
+      "id": "zen-kimi-k2-5",
+      "model": "Kimi K2.5",
+      "provider": "kimi",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 Kimi K2.5",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "Kimi K2.6",
+      "id": "zen-kimi-k2-6",
+      "model": "Kimi K2.6",
+      "provider": "kimi",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 Kimi K2.6",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "Kimi K2.7 Code",
+      "id": "zen-kimi-k2-7-code",
+      "model": "Kimi K2.7 Code",
+      "provider": "kimi",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 Kimi K2.7 Code",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "Kimi K3",
+      "id": "zen-kimi-k3",
+      "model": "Kimi K3",
+      "provider": "kimi",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 Kimi K3",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "Qwen3.5 Plus",
+      "id": "zen-qwen3-5-plus",
+      "model": "Qwen3.5 Plus",
+      "provider": "alibaba",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 Qwen3.5 Plus",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "Qwen3.6 Plus",
+      "id": "zen-qwen3-6-plus",
+      "model": "Qwen3.6 Plus",
+      "provider": "alibaba",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 Qwen3.6 Plus",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "Grok 4.5",
+      "id": "zen-grok-4-5",
+      "model": "Grok 4.5",
+      "provider": "xai",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 Grok 4.5",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "Grok 4.6",
+      "id": "zen-grok-4-6",
+      "model": "Grok 4.6",
+      "provider": "xai",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 Grok 4.6",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "Grok Build 0.1",
+      "id": "zen-grok-build-0-1",
+      "model": "Grok Build 0.1",
+      "provider": "xai",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 Grok Build 0.1",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "MiniMax M2.5",
+      "id": "zen-minimax-m2-5",
+      "model": "MiniMax M2.5",
+      "provider": "minimax",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 MiniMax M2.5",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "MiniMax M2.7",
+      "id": "zen-minimax-m2-7",
+      "model": "MiniMax M2.7",
+      "provider": "minimax",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 MiniMax M2.7",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "MiniMax M3",
+      "id": "zen-minimax-m3",
+      "model": "MiniMax M3",
+      "provider": "minimax",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 MiniMax M3",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "MiMo V2.5 Free",
+      "id": "zen-mimo-v2-5-free",
+      "model": "MiMo V2.5 Free",
+      "provider": "xiaomi",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 MiMo V2.5 Free",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "Hy3 Free",
+      "id": "zen-hy3-free",
+      "model": "Hy3 Free",
+      "provider": "stealth",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 Hy3 Free",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "Laguna S 2.1 Free",
+      "id": "zen-laguna-s-2-1-free",
+      "model": "Laguna S 2.1 Free",
+      "provider": "stealth",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 Laguna S 2.1 Free",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "Muse Spark 1.2",
+      "id": "zen-muse-spark-1-2",
+      "model": "Muse Spark 1.2",
+      "provider": "stealth",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 Muse Spark 1.2",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "Muse Spark 1.2 Free",
+      "id": "zen-muse-spark-1-2-free",
+      "model": "Muse Spark 1.2 Free",
+      "provider": "stealth",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 Muse Spark 1.2 Free",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "Nemotron 3 Ultra Free",
+      "id": "zen-nemotron-3-ultra-free",
+      "model": "Nemotron 3 Ultra Free",
+      "provider": "nvidia",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 Nemotron 3 Ultra Free",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "Nemotron 3.5 Lightning Free",
+      "id": "zen-nemotron-3-5-lightning-free",
+      "model": "Nemotron 3.5 Lightning Free",
+      "provider": "nvidia",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 Nemotron 3.5 Lightning Free",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
+      "display_name": "Ox Alpha Free",
+      "id": "zen-ox-alpha-free",
+      "model": "Ox Alpha Free",
+      "provider": "stealth",
+      "required_env": [
+        "OPENCODE_ZEN_API_KEY"
+      ],
+      "role": "candidate",
+      "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
+      "state": "staged",
+      "title": "Zen \u00b7 Ox Alpha Free",
+      "transport": "opencode-zen"
+    },
+    {
+      "arcana": "minor",
+      "cooldown_until": 0,
+      "description": "Staged Hugging Face LLM binding. Select and verify a canonical model before activation.",
+      "id": "world-huggingface-llm",
+      "model": "operator-selected-open-model",
+      "provider": "huggingface",
+      "required_env": [
+        "HF_TOKEN"
+      ],
+      "role": "candidate",
+      "state": "staged",
+      "title": "The World",
+      "transport": "huggingface"
+    }
+  ],
+  "component": "Tarot Router",
+  "events": [
+    {
+      "at": 1787262243,
+      "card": "seeker-ollama",
+      "detail": "local preflight",
+      "kind": "success"
+    },
+    {
+      "at": 1787262244,
+      "card": "star-nvidia-nim",
+      "detail": "candidate report",
+      "kind": "success"
+    },
+    {
+      "at": 1787262250,
+      "card": "high-priestess-codex",
+      "detail": "final aggregation",
+      "kind": "success"
+    },
+    {
+      "at": 1787267435,
+      "card": "opencode-zen",
+      "detail": "imported 64 staged enabled-model cards; no key copied and no billing activated",
+      "kind": "catalog_import"
+    },
+    {
+      "at": 1787269509,
+      "card": "seeker-ollama",
+      "detail": "local RAG preflight",
+      "kind": "success"
+    },
+    {
+      "at": 1787269510,
+      "card": "star-nvidia-nim",
+      "detail": "context-aware candidate report",
+      "kind": "success"
+    },
+    {
+      "at": 1787269518,
+      "card": "high-priestess-codex",
+      "detail": "RAG-aware final aggregation",
+      "kind": "success"
+    },
+    {
+      "at": 1787273661,
+      "card": "card-hermit",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787273661,
+      "card": "card-high-priestess",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787273661,
+      "card": "card-oracle",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787273668,
+      "card": "card-high-priestess",
+      "detail": "dynamic final aggregation",
+      "kind": "success"
+    }
+  ],
+  "moa": {
+    "dispatch": "sequential",
+    "enabled": true,
+    "max_candidates": 3,
+    "rag": {
+      "character_budget": 3200,
+      "database": "rag.sqlite3",
+      "engine": "sqlite-fts5",
+      "snippet_limit": 5
+    },
+    "strategy": "context-capability-score"
+  },
+  "occult_bus": {
+    "agent_personas": "tarot_agent_cards.json",
+    "llm_keys": "solomons_keys.json",
+    "matching": "dynamic-rag-match",
+    "max_parallel_specialists": 20,
+    "name": "OccultBus",
+    "routing_engine": "Tarot Router"
+  },
+  "routing": {
+    "aggregator_card": "high-priestess-codex",
+    "dispatch": "sequential",
+    "orchestrator_card": "seeker-ollama",
+    "policy": "Only ready cards dispatch. Staged cards require explicit activation. Cooling cards are skipped. No account rotation or rate-limit bypass."
+  },
+  "schema_version": 1,
+  "updated_at": 1787273668
+}

@@ -1,0 +1,225 @@
+{
+  "cards": [
+    {
+      "capabilities": [
+        "coding",
+        "tools",
+        "reasoning"
+      ],
+      "id": "card-magician",
+      "role": "Builder and tool-use agent",
+      "state": "ready",
+      "title": "The Magician"
+    },
+    {
+      "capabilities": [
+        "strategy",
+        "synthesis",
+        "reasoning"
+      ],
+      "id": "card-high-priestess",
+      "role": "Final synthesis and decision agent",
+      "state": "ready",
+      "title": "The High Priestess"
+    },
+    {
+      "capabilities": [
+        "research",
+        "reasoning",
+        "planning"
+      ],
+      "id": "card-star",
+      "role": "Research and evidence agent",
+      "state": "ready",
+      "title": "The Star"
+    },
+    {
+      "capabilities": [
+        "creative",
+        "communication",
+        "planning"
+      ],
+      "id": "card-sun",
+      "role": "Creative and planning agent",
+      "state": "ready",
+      "title": "The Sun"
+    },
+    {
+      "capabilities": [
+        "analysis",
+        "debugging",
+        "reasoning"
+      ],
+      "id": "card-hermit",
+      "role": "Deep analysis and debugging agent",
+      "state": "ready",
+      "title": "The Hermit"
+    },
+    {
+      "capabilities": [
+        "multimodal",
+        "ambiguity",
+        "research"
+      ],
+      "id": "card-moon",
+      "role": "Ambiguity and multimodal agent",
+      "state": "ready",
+      "title": "The Moon"
+    },
+    {
+      "capabilities": [
+        "coding",
+        "execution",
+        "speed"
+      ],
+      "id": "card-chariot",
+      "role": "Fast execution agent",
+      "state": "ready",
+      "title": "The Chariot"
+    },
+    {
+      "capabilities": [
+        "creative",
+        "product",
+        "design"
+      ],
+      "id": "card-empress",
+      "role": "Product and design agent",
+      "state": "ready",
+      "title": "The Empress"
+    },
+    {
+      "capabilities": [
+        "architecture",
+        "coding",
+        "governance"
+      ],
+      "id": "card-emperor",
+      "role": "Architecture and systems agent",
+      "state": "ready",
+      "title": "The Emperor"
+    },
+    {
+      "capabilities": [
+        "policy",
+        "review",
+        "reasoning"
+      ],
+      "id": "card-hierophant",
+      "role": "Policy and review agent",
+      "state": "ready",
+      "title": "The Hierophant"
+    },
+    {
+      "capabilities": [
+        "adaptation",
+        "routing",
+        "planning"
+      ],
+      "id": "card-wheel",
+      "role": "Adaptive routing agent",
+      "state": "ready",
+      "title": "Wheel of Fortune"
+    },
+    {
+      "capabilities": [
+        "risk",
+        "debugging",
+        "analysis"
+      ],
+      "id": "card-tower",
+      "role": "Failure and risk agent",
+      "state": "ready",
+      "title": "The Tower"
+    },
+    {
+      "capabilities": [
+        "experiments",
+        "learning",
+        "coding"
+      ],
+      "id": "card-page",
+      "role": "Experiment agent",
+      "state": "ready",
+      "title": "The Page"
+    },
+    {
+      "capabilities": [
+        "context",
+        "writing",
+        "retrieval"
+      ],
+      "id": "card-scribe",
+      "role": "Long-context and documentation agent",
+      "state": "ready",
+      "title": "The Scribe"
+    },
+    {
+      "capabilities": [
+        "reasoning",
+        "forecasting",
+        "analysis"
+      ],
+      "id": "card-oracle",
+      "role": "Forecasting agent",
+      "state": "ready",
+      "title": "The Oracle"
+    },
+    {
+      "capabilities": [
+        "privacy",
+        "security",
+        "review"
+      ],
+      "id": "card-veil",
+      "role": "Privacy and security agent",
+      "state": "ready",
+      "title": "The Veil"
+    },
+    {
+      "capabilities": [
+        "open-models",
+        "research",
+        "integration"
+      ],
+      "id": "card-world",
+      "role": "Open-model integration agent",
+      "state": "ready",
+      "title": "The World"
+    },
+    {
+      "capabilities": [
+        "performance",
+        "coding",
+        "reasoning"
+      ],
+      "id": "card-lightning",
+      "role": "Performance agent",
+      "state": "ready",
+      "title": "The Lightning"
+    },
+    {
+      "capabilities": [
+        "verification",
+        "catalog",
+        "governance"
+      ],
+      "id": "card-gatekeeper",
+      "role": "Provider verification agent",
+      "state": "ready",
+      "title": "The Gatekeeper"
+    },
+    {
+      "capabilities": [
+        "routing",
+        "retrieval",
+        "scouting"
+      ],
+      "id": "card-seeker",
+      "role": "Local RAG orchestration agent",
+      "state": "ready",
+      "title": "The Seeker"
+    }
+  ],
+  "component": "Tarot Agent Cards"
+}

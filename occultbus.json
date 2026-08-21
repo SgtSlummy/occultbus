@@ -1,0 +1,20 @@
+{
+  "name": "OccultBus",
+  "version": "1.0.0",
+  "description": "Dynamic context-aware bus connecting Tarot agent cards to Solomon LLM/provider keys.",
+  "routing_engine": "Tarot Router",
+  "modules": {
+    "agent_personas": "tarot_agent_cards.json",
+    "llm_keys": "solomons_keys.json",
+    "rag": "rag.sqlite3",
+    "provider_verification": "provider_verification.json"
+  },
+  "identity_rule": "Tarot cards are agent personas; Solomon's Keys are LLM/provider handles; OccultBus matches them dynamically per task using local RAG and verification state.",
+  "safety": [
+    "No static card/key pairing",
+    "No raw credential storage or exposure",
+    "Unverified keys excluded from live dispatch",
+    "Codex reserved for final aggregation",
+    "Up to 20 concurrent specialist slots"
+  ]
+}

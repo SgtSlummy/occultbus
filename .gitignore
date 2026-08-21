@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.venv/
+
+# Runtime state and generated reports
+rag.sqlite3
+rag.sqlite3-*
+provider_verification.json
+combination_analysis.json
+combination_matrix.csv
+subspecialty_teams.json
+CATALOG.md
+COMBINATION_ANALYSIS.md
+SUBSPECIALTY_TEAMS.md
+
+# Secrets and local configuration
+.env
+.env.*
+*.pem
+*.key
+*token*
+!solomons_keys.json
+
+# Local one-time migration history (not application runtime)
+enable_*.py
+expand_*.py
+import_*.py
+make_*.py
+name_*.py
+rebuild_*.py
+complete_*.py
+solomon_agents.json
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

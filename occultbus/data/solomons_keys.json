@@ -1,0 +1,484 @@
+{
+  "component": "Solomon's Keys",
+  "handles": [
+    {
+      "authorization": "environment reference",
+      "env_reference": "DASHSCOPE_API_KEY",
+      "id": "key-alibaba",
+      "llm": {
+        "model": "Qwen3.6 Plus",
+        "provider": "alibaba",
+        "route": {
+          "adapter": "hermes-alibaba",
+          "credential_reference": "DASHSCOPE_API_KEY",
+          "model": "qwen3.5-plus",
+          "provider": "alibaba",
+          "status": "candidate-unverified"
+        },
+        "tarot_llm_card": "zen-qwen3-6-plus"
+      },
+      "notes": "Reference-only staged handle. Add a permitted credential and verify a canonical provider/model route before activation.",
+      "provider": "alibaba",
+      "scope": [
+        "zen-qwen3-5-plus",
+        "zen-qwen3-6-plus"
+      ],
+      "state": "staged"
+    },
+    {
+      "authorization": "environment reference",
+      "env_reference": "ANTHROPIC_API_KEY",
+      "id": "key-anthropic-direct",
+      "llm": {
+        "model": "Claude Sonnet 5",
+        "provider": "anthropic",
+        "route": {
+          "adapter": "hermes-anthropic",
+          "credential_reference": "ANTHROPIC_API_KEY",
+          "model": "claude-sonnet-4.5",
+          "provider": "anthropic",
+          "status": "candidate-unverified"
+        },
+        "tarot_llm_card": "zen-claude-sonnet-5"
+      },
+      "notes": "Reference-only staged handle. Add a permitted credential and verify a canonical provider/model route before activation.",
+      "provider": "anthropic",
+      "scope": [
+        "zen-claude-sonnet-5",
+        "zen-claude-opus-5"
+      ],
+      "state": "staged"
+    },
+    {
+      "authorization": "Hermes-managed OAuth pool",
+      "env_reference": null,
+      "id": "key-codex-oauth",
+      "llm": {
+        "model": "gpt-5.6-terra",
+        "provider": "openai-codex",
+        "route": {
+          "adapter": "hermes-openai-codex",
+          "credential_reference": null,
+          "model": "gpt-5.6-terra",
+          "provider": "openai-codex",
+          "status": "verified"
+        },
+        "tarot_llm_card": "high-priestess-codex"
+      },
+      "notes": "Credential value is never read or stored by Tarot Router.",
+      "provider": "openai-codex",
+      "scope": [
+        "high-priestess-codex"
+      ],
+      "state": "ready"
+    },
+    {
+      "authorization": "environment reference",
+      "env_reference": "DEEPSEEK_API_KEY",
+      "id": "key-deepseek",
+      "llm": {
+        "model": "deepseek-chat",
+        "provider": "deepseek",
+        "route": {
+          "adapter": "hermes-deepseek",
+          "credential_reference": "DEEPSEEK_API_KEY",
+          "model": "deepseek-chat",
+          "provider": "deepseek",
+          "status": "candidate-unverified"
+        },
+        "tarot_llm_card": "hermit-deepseek"
+      },
+      "notes": "Reference-only staged handle. Add a permitted credential and verify a canonical provider/model route before activation.",
+      "provider": "deepseek",
+      "scope": [
+        "hermit-deepseek"
+      ],
+      "state": "staged"
+    },
+    {
+      "authorization": "environment reference",
+      "env_reference": "GOOGLE_API_KEY",
+      "id": "key-gemini",
+      "llm": {
+        "model": "gemini-2.5-flash",
+        "provider": "gemini",
+        "route": {
+          "adapter": "hermes-gemini",
+          "credential_reference": "GOOGLE_API_KEY",
+          "model": "gemini-2.5-flash",
+          "provider": "gemini",
+          "status": "candidate-unverified"
+        },
+        "tarot_llm_card": "moon-gemini"
+      },
+      "notes": "Reference-only staged handle. Add a permitted credential and verify a canonical provider/model route before activation.",
+      "provider": "gemini",
+      "scope": [
+        "moon-gemini"
+      ],
+      "state": "staged"
+    },
+    {
+      "authorization": "environment reference",
+      "env_reference": "GROQ_API_KEY",
+      "id": "key-groq",
+      "llm": {
+        "model": "llama-3.3-70b-versatile",
+        "provider": "groq",
+        "route": {
+          "adapter": "openai-compatible-groq",
+          "credential_reference": "GROQ_API_KEY",
+          "model": "llama-3.3-70b-versatile",
+          "provider": "groq",
+          "status": "candidate-unverified"
+        },
+        "tarot_llm_card": "chariot-groq"
+      },
+      "notes": "Reference-only staged handle. Add a permitted credential and verify a canonical provider/model route before activation.",
+      "provider": "groq",
+      "scope": [
+        "chariot-groq"
+      ],
+      "state": "staged"
+    },
+    {
+      "authorization": "environment reference",
+      "env_reference": "HF_TOKEN",
+      "id": "key-huggingface",
+      "llm": {
+        "model": "operator-selected-open-model",
+        "provider": "huggingface",
+        "route": {
+          "adapter": "hermes-huggingface",
+          "credential_reference": "HF_TOKEN",
+          "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+          "provider": "huggingface",
+          "status": "candidate-unverified"
+        },
+        "tarot_llm_card": "world-huggingface-llm"
+      },
+      "notes": "Reference-only staged handle. Add a permitted credential and verify a canonical provider/model route before activation.",
+      "provider": "huggingface",
+      "scope": [],
+      "state": "staged"
+    },
+    {
+      "authorization": "environment reference",
+      "env_reference": "KIMI_API_KEY",
+      "id": "key-kimi",
+      "llm": {
+        "model": "Kimi K3",
+        "provider": "kimi",
+        "route": {
+          "adapter": "hermes-kimi-coding",
+          "credential_reference": "KIMI_API_KEY",
+          "model": "kimi-k2.5",
+          "provider": "kimi",
+          "status": "candidate-unverified"
+        },
+        "tarot_llm_card": "zen-kimi-k3"
+      },
+      "notes": "Reference-only staged handle. Add a permitted credential and verify a canonical provider/model route before activation.",
+      "provider": "kimi",
+      "scope": [
+        "zen-kimi-k2-5",
+        "zen-kimi-k2-6",
+        "zen-kimi-k2-7-code",
+        "zen-kimi-k3"
+      ],
+      "state": "staged"
+    },
+    {
+      "authorization": "local endpoint; no secret",
+      "env_reference": null,
+      "id": "key-local-ollama",
+      "llm": {
+        "model": "llama3.2:latest",
+        "provider": "local-ollama",
+        "route": {
+          "adapter": "local-ollama",
+          "credential_reference": null,
+          "model": "llama3.2:latest",
+          "provider": "local-ollama",
+          "status": "verified"
+        },
+        "tarot_llm_card": "seeker-ollama"
+      },
+      "notes": "Local Seeker routing and RAG helper.",
+      "provider": "local-ollama",
+      "scope": [
+        "seeker-ollama"
+      ],
+      "state": "ready"
+    },
+    {
+      "authorization": "environment reference",
+      "env_reference": "MINIMAX_API_KEY",
+      "id": "key-minimax",
+      "llm": {
+        "model": "MiniMax M3",
+        "provider": "minimax",
+        "route": {
+          "adapter": "hermes-minimax",
+          "credential_reference": "MINIMAX_API_KEY",
+          "model": "minimax-m2.7",
+          "provider": "minimax",
+          "status": "candidate-unverified"
+        },
+        "tarot_llm_card": "zen-minimax-m3"
+      },
+      "notes": "Reference-only staged handle. Add a permitted credential and verify a canonical provider/model route before activation.",
+      "provider": "minimax",
+      "scope": [
+        "zen-minimax-m2-5",
+        "zen-minimax-m2-7",
+        "zen-minimax-m3"
+      ],
+      "state": "staged"
+    },
+    {
+      "authorization": "Hermes-managed OAuth pool",
+      "env_reference": null,
+      "id": "key-nous-oauth",
+      "llm": {
+        "model": "upstage/solar-pro4:free",
+        "provider": "nous",
+        "route": {
+          "adapter": "hermes-nous",
+          "credential_reference": null,
+          "model": "upstage/solar-pro4:free",
+          "provider": "nous",
+          "status": "verified"
+        },
+        "tarot_llm_card": "sun-nous-free"
+      },
+      "notes": "Activate only after direct model verification.",
+      "provider": "nous",
+      "scope": [
+        "sun-nous-free"
+      ],
+      "state": "staged"
+    },
+    {
+      "authorization": "environment reference",
+      "env_reference": "NVIDIA_API_KEY",
+      "id": "key-nvidia-nim",
+      "llm": {
+        "model": "nvidia/nemotron-3-super-120b-a12b",
+        "provider": "nvidia",
+        "route": {
+          "adapter": "hermes-nvidia",
+          "credential_reference": "NVIDIA_API_KEY",
+          "model": "nvidia/nemotron-3-super-120b-a12b",
+          "provider": "nvidia",
+          "status": "verified"
+        },
+        "tarot_llm_card": "star-nvidia-nim"
+      },
+      "notes": "Presence can be checked; the value is never returned.",
+      "provider": "nvidia",
+      "scope": [
+        "star-nvidia-nim"
+      ],
+      "state": "ready"
+    },
+    {
+      "authorization": "environment reference",
+      "env_reference": "NVIDIA_API_KEY",
+      "id": "key-nvidia-zen",
+      "llm": {
+        "model": "Nemotron 3.5 Lightning Free",
+        "provider": "nvidia",
+        "route": {
+          "adapter": "nvidia-catalog",
+          "credential_reference": "NVIDIA_API_KEY",
+          "model": "Nemotron 3.5 Lightning Free",
+          "provider": "nvidia",
+          "status": "candidate-unverified"
+        },
+        "tarot_llm_card": "zen-nemotron-3-5-lightning-free"
+      },
+      "notes": "Reference-only staged handle. Add a permitted credential and verify a canonical provider/model route before activation.",
+      "provider": "nvidia",
+      "scope": [
+        "zen-nemotron-3-ultra-free",
+        "zen-nemotron-3-5-lightning-free"
+      ],
+      "state": "staged"
+    },
+    {
+      "authorization": "environment reference",
+      "env_reference": "OPENAI_API_KEY",
+      "id": "key-openai-api",
+      "llm": {
+        "model": "GPT 5.6 Terra",
+        "provider": "openai",
+        "route": {
+          "adapter": "openai-api",
+          "credential_reference": "OPENAI_API_KEY",
+          "model": "gpt-5.6-terra",
+          "provider": "openai",
+          "status": "candidate-unverified"
+        },
+        "tarot_llm_card": "zen-gpt-5-6-terra"
+      },
+      "notes": "Reference-only staged handle. Add a permitted credential and verify a canonical provider/model route before activation.",
+      "provider": "openai",
+      "scope": [
+        "zen-gpt-5",
+        "zen-gpt-5-codex",
+        "zen-gpt-5-6-terra"
+      ],
+      "state": "staged"
+    },
+    {
+      "authorization": "environment reference",
+      "env_reference": "OPENCODE_ZEN_API_KEY",
+      "id": "key-opencode-zen",
+      "llm": {
+        "model": "GPT 5.6 Terra",
+        "provider": "openai",
+        "route": {
+          "adapter": "opencode-zen",
+          "credential_reference": "OPENCODE_ZEN_API_KEY",
+          "model": "GPT 5.6 Terra",
+          "provider": "openai",
+          "status": "candidate-unverified"
+        },
+        "tarot_llm_card": "zen-gpt-5-6-terra"
+      },
+      "notes": "Catalog cards remain staged pending canonical API model and billing/terms verification.",
+      "provider": "opencode-zen",
+      "scope": [
+        "zen-*"
+      ],
+      "state": "staged"
+    },
+    {
+      "authorization": "environment reference",
+      "env_reference": "OPENROUTER_API_KEY",
+      "id": "key-openrouter",
+      "llm": {
+        "model": "openai/gpt-oss-120b",
+        "provider": "openrouter",
+        "route": {
+          "adapter": "hermes-openrouter",
+          "credential_reference": "OPENROUTER_API_KEY",
+          "model": "openai/gpt-oss-120b",
+          "provider": "openrouter",
+          "status": "candidate-unverified"
+        },
+        "tarot_llm_card": "magician-openrouter"
+      },
+      "notes": "Reference-only staged handle. Add a permitted credential and verify a canonical provider/model route before activation.",
+      "provider": "openrouter",
+      "scope": [
+        "magician-openrouter"
+      ],
+      "state": "staged"
+    },
+    {
+      "authorization": "environment reference",
+      "env_reference": "STEALTH_API_KEY",
+      "id": "key-stealth",
+      "llm": {
+        "model": "Big Pickle",
+        "provider": "stealth",
+        "route": {
+          "adapter": "provider-catalog-pending",
+          "credential_reference": "STEALTH_API_KEY",
+          "model": "Big Pickle",
+          "provider": "stealth",
+          "status": "candidate-unverified"
+        },
+        "tarot_llm_card": "zen-big-pickle"
+      },
+      "notes": "Reference-only staged handle. Add a permitted credential and verify a canonical provider/model route before activation.",
+      "provider": "stealth",
+      "scope": [
+        "zen-big-pickle",
+        "zen-hy3-free",
+        "zen-laguna-s-2-1-free",
+        "zen-muse-spark-1-2",
+        "zen-muse-spark-1-2-free",
+        "zen-ox-alpha-free"
+      ],
+      "state": "staged"
+    },
+    {
+      "authorization": "environment reference",
+      "env_reference": "XAI_API_KEY",
+      "id": "key-xai",
+      "llm": {
+        "model": "Grok 4.6",
+        "provider": "xai",
+        "route": {
+          "adapter": "hermes-xai",
+          "credential_reference": "XAI_API_KEY",
+          "model": "grok-4.6",
+          "provider": "xai",
+          "status": "candidate-unverified"
+        },
+        "tarot_llm_card": "zen-grok-4-6"
+      },
+      "notes": "Reference-only staged handle. Add a permitted credential and verify a canonical provider/model route before activation.",
+      "provider": "xai",
+      "scope": [
+        "zen-grok-4-5",
+        "zen-grok-4-6",
+        "zen-grok-build-0-1"
+      ],
+      "state": "staged"
+    },
+    {
+      "authorization": "environment reference",
+      "env_reference": "XIAOMI_API_KEY",
+      "id": "key-xiaomi",
+      "llm": {
+        "model": "MiMo V2.5 Free",
+        "provider": "xiaomi",
+        "route": {
+          "adapter": "hermes-xiaomi",
+          "credential_reference": "XIAOMI_API_KEY",
+          "model": "mimo-v2.5",
+          "provider": "xiaomi",
+          "status": "candidate-unverified"
+        },
+        "tarot_llm_card": "zen-mimo-v2-5-free"
+      },
+      "notes": "Reference-only staged handle. Add a permitted credential and verify a canonical provider/model route before activation.",
+      "provider": "xiaomi",
+      "scope": [
+        "zen-mimo-v2-5-free"
+      ],
+      "state": "staged"
+    },
+    {
+      "authorization": "environment reference",
+      "env_reference": "ZAI_API_KEY",
+      "id": "key-zai",
+      "llm": {
+        "model": "GLM 5",
+        "provider": "zai",
+        "route": {
+          "adapter": "hermes-zai",
+          "credential_reference": "ZAI_API_KEY",
+          "model": "glm-5",
+          "provider": "zai",
+          "status": "candidate-unverified"
+        },
+        "tarot_llm_card": "zen-glm-5"
+      },
+      "notes": "Reference-only staged handle. Add a permitted credential and verify a canonical provider/model route before activation.",
+      "provider": "zai",
+      "scope": [
+        "zen-glm-5",
+        "zen-glm-5-1",
+        "zen-glm-5-2"
+      ],
+      "state": "staged"
+    }
+  ],
+  "policy": "References only: this file must never contain raw credential values. A handle states where authorization is managed and whether a card may be considered for planning.",
+  "version": 1
+}
