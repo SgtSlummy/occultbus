@@ -1,6 +1,6 @@
 {
   "manifest_version": 1,
-  "generated_at": "2026-08-21T15:00:00Z",
+  "generated_at": "2026-08-21T15:30:00Z",
   "sources": [
     {"name": "vllm", "url": "https://github.com/vllm-project/vllm", "role": "provider_adapter", "integration_mode": "optional_dependency", "priority": "high", "notes": "Adapter for high-throughput local inference"},
     {"name": "gptcache", "url": "https://github.com/zilliztech/gptcache", "role": "cache_design", "integration_mode": "adapter", "priority": "high", "notes": "Exact and semantic cache patterns"},
