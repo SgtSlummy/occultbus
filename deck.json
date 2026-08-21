@@ -1259,30 +1259,6 @@
   "component": "Tarot Router",
   "events": [
     {
-      "at": 1787282547,
-      "card": "card-magician",
-      "detail": "dynamic card/key agent report",
-      "kind": "success"
-    },
-    {
-      "at": 1787282547,
-      "card": "card-veil",
-      "detail": "dynamic card/key agent report",
-      "kind": "success"
-    },
-    {
-      "at": 1787282547,
-      "card": "card-chariot",
-      "detail": "dynamic card/key agent report",
-      "kind": "success"
-    },
-    {
-      "at": 1787282555,
-      "card": "card-high-priestess",
-      "detail": "dynamic final aggregation",
-      "kind": "success"
-    },
-    {
       "at": 1787282631,
       "card": "card-magician",
       "detail": "dynamic card/key agent report",
@@ -1857,10 +1833,35 @@
       "card": "card-high-priestess",
       "detail": "FileNotFoundError",
       "kind": "cooldown"
+    },
+    {
+      "at": 1787335378,
+      "card": "card-emperor",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787335378,
+      "card": "key-nous-oauth",
+      "detail": "FileNotFoundError",
+      "kind": "key_cooldown"
+    },
+    {
+      "at": 1787335378,
+      "card": "key-local-ollama",
+      "detail": "TimeoutError",
+      "kind": "key_cooldown"
+    },
+    {
+      "at": 1787335378,
+      "card": "card-high-priestess",
+      "detail": "FileNotFoundError",
+      "kind": "cooldown"
     }
   ],
   "key_cooldowns": {
-    "key-nous-oauth": 1787320069
+    "key-local-ollama": 1787335408,
+    "key-nous-oauth": 1787335408
   },
   "moa": {
     "dispatch": "parallel-ready-specialists",
@@ -1889,5 +1890,5 @@
     "policy": "Only ready cards dispatch. Staged cards require explicit activation. Cooling keys are skipped. Verified specialists may run concurrently up to the configured cap; no account rotation or rate-limit bypass."
   },
   "schema_version": 1,
-  "updated_at": 1787320039
+  "updated_at": 1787335378
 }
