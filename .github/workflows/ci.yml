@@ -12,11 +12,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Install package with MCP support
-        run: python -m pip install '.[mcp]'
+      - uses: astral-sh/setup-uv@v5
+      - name: Sync locked dependencies with MCP support
+        run: uv sync --locked --extra mcp
       - name: Compile
-        run: python -m py_compile tarot_router.py tarot_rag.py tarot_moa.py tarot_agents.py solomons_keys.py tarot_mcp.py occultbus_ui.py occultbus_api.py occultbus/cli.py
+        run: uv run python -m py_compile tarot_router.py tarot_rag.py tarot_moa.py tarot_agents.py solomons_keys.py tarot_mcp.py occultbus_ui.py occultbus_api.py occultbus/cli.py
       - name: Test
-        run: python -m unittest -v
+        run: uv run python -m unittest -v
       - name: Validate deck
-        run: python tarot_router.py validate
+        run: uv run python tarot_router.py validate

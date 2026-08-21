@@ -13,12 +13,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Install desktop application dependencies
-        run: python -m pip install ".[desktop,mcp]"
+      - uses: astral-sh/setup-uv@v5
+      - name: Sync locked desktop dependencies
+        run: uv sync --locked --extra desktop --extra mcp
       - name: Test application
-        run: python -m unittest -v
+        run: uv run python -m unittest -v
       - name: Build OccultBus.exe
-        run: pyinstaller --noconfirm --clean --onefile --collect-data occultbus --name OccultBus occultbus_ui.py
+        run: uv run pyinstaller --noconfirm --clean --onefile --collect-data occultbus --name OccultBus occultbus_ui.py
       - name: Upload Windows executable
         uses: actions/upload-artifact@v4
         with:
