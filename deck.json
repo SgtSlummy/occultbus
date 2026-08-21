@@ -1259,54 +1259,6 @@
   "component": "Tarot Router",
   "events": [
     {
-      "at": 1787282516,
-      "card": "card-magician",
-      "detail": "dynamic card/key agent report",
-      "kind": "success"
-    },
-    {
-      "at": 1787282516,
-      "card": "card-veil",
-      "detail": "dynamic card/key agent report",
-      "kind": "success"
-    },
-    {
-      "at": 1787282516,
-      "card": "card-chariot",
-      "detail": "dynamic card/key agent report",
-      "kind": "success"
-    },
-    {
-      "at": 1787282524,
-      "card": "card-high-priestess",
-      "detail": "dynamic final aggregation",
-      "kind": "success"
-    },
-    {
-      "at": 1787282531,
-      "card": "card-magician",
-      "detail": "dynamic card/key agent report",
-      "kind": "success"
-    },
-    {
-      "at": 1787282531,
-      "card": "card-veil",
-      "detail": "dynamic card/key agent report",
-      "kind": "success"
-    },
-    {
-      "at": 1787282531,
-      "card": "card-chariot",
-      "detail": "dynamic card/key agent report",
-      "kind": "success"
-    },
-    {
-      "at": 1787282539,
-      "card": "card-high-priestess",
-      "detail": "dynamic final aggregation",
-      "kind": "success"
-    },
-    {
       "at": 1787282547,
       "card": "card-magician",
       "detail": "dynamic card/key agent report",
@@ -1857,8 +1809,59 @@
       "card": "card-high-priestess",
       "detail": "dynamic final aggregation",
       "kind": "success"
+    },
+    {
+      "at": 1787319621,
+      "card": "card-chariot",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787319621,
+      "card": "card-empress",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787319621,
+      "card": "card-magician",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787319630,
+      "card": "card-high-priestess",
+      "detail": "dynamic final aggregation",
+      "kind": "success"
+    },
+    {
+      "at": 1787320039,
+      "card": "card-emperor",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787320039,
+      "card": "key-nous-oauth",
+      "detail": "FileNotFoundError",
+      "kind": "key_cooldown"
+    },
+    {
+      "at": 1787320039,
+      "card": "card-magician",
+      "detail": "dynamic card/key agent report",
+      "kind": "success"
+    },
+    {
+      "at": 1787320039,
+      "card": "card-high-priestess",
+      "detail": "FileNotFoundError",
+      "kind": "cooldown"
     }
   ],
+  "key_cooldowns": {
+    "key-nous-oauth": 1787320069
+  },
   "moa": {
     "dispatch": "parallel-ready-specialists",
     "enabled": true,
@@ -1886,5 +1889,5 @@
     "policy": "Only ready cards dispatch. Staged cards require explicit activation. Cooling keys are skipped. Verified specialists may run concurrently up to the configured cap; no account rotation or rate-limit bypass."
   },
   "schema_version": 1,
-  "updated_at": 1787289229
+  "updated_at": 1787320039
 }
