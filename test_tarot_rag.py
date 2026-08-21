@@ -21,6 +21,16 @@ class TarotRagMoATests(unittest.TestCase):
             self.assertLessEqual(sum(len(item["excerpt"]) for item in snippets), 180)
             self.assertEqual("knowledge.md", snippets[0]["source"])
 
+    def test_sensitive_filename_is_never_indexed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            secret = root / "oauth_credentials.json"
+            secret.write_text('{"client_secret":"not-for-indexing"}', encoding="utf-8")
+            db = root / "rag.sqlite3"
+            result = tarot_rag.index_paths(db, [secret])
+            self.assertEqual(0, result["added"])
+            self.assertEqual([], tarot_rag.retrieve(db, "client secret", limit=5, char_budget=500))
+
     def test_context_moa_selects_ready_specialist_only(self):
         deck = router.load_deck(Path(__file__).with_name("deck.json"))
         outcome = tarot_moa.plan(deck, "Implement and test Python code", [])
