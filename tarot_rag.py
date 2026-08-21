@@ -14,14 +14,14 @@ from typing import Iterable
 TEXT_SUFFIXES = {".md", ".txt", ".py", ".json", ".yaml", ".yml", ".toml", ".csv"}
 SENSITIVE_NAME_FRAGMENTS = {".env", "credential", "secret", "token", "oauth", "private", "id_rsa", "apikey", "api_key"}
 SENSITIVE_CONTENT_FRAGMENTS = {"client_secret", "clientsecret", "api_key", "apikey", "access_token", "accesstoken", "refresh_token", "refreshtoken", "private_key", "privatekey", "password", "authorization"}
-SECRET_VALUE_RE = re.compile(r"(?:sk-[A-Za-z0-9_-]{12,}|ghp_[A-Za-z0-9]{12,}|github_pat_[A-Za-z0-9_]{12,}|nvapi-[A-Za-z0-9_-]{12,}|hf_[A-Za-z0-9]{12,}|AIza[A-Za-z0-9_-]{16,}|AKIA[0-9A-Z]{16}|(?:bearer|token)\s+[A-Za-z0-9._-]{16,}|\b[A-Za-z0-9_-]{40,}\b)", re.IGNORECASE)
+SECRET_VALUE_RE = re.compile(r"(?:sk-[A-Za-z0-9_-]{12,}|ghp_[A-Za-z0-9]{12,}|github_pat_[A-Za-z0-9_]{12,}|nvapi-[A-Za-z0-9_-]{12,}|hf_[A-Za-z0-9]{12,}|AIza[A-Za-z0-9_-]{16,}|AKIA[0-9A-Z]{16}|(?:bearer|token)\s+[A-Za-z0-9._-]{16,}|\b[A-Za-z0-9_-]{32,}\b)", re.IGNORECASE)
 HIGH_ENTROPY_ASSIGNMENT_RE = re.compile(r"(?:[\"']\s*[:=]\s*[\"']?|\b(?:key|secret|token|password)\s*[=:]\s*)[A-Za-z0-9._-]{24,}", re.IGNORECASE)
 
 
 def is_safe_index_file(path: Path) -> bool:
     """Reject likely credential material even when a caller supplied it directly."""
-    name = path.name.lower()
-    return not any(fragment in name for fragment in SENSITIVE_NAME_FRAGMENTS)
+    path_text = "/".join(part.lower() for part in path.parts)
+    return not any(fragment in path_text for fragment in SENSITIVE_NAME_FRAGMENTS)
 
 
 def connect(db_path: Path) -> sqlite3.Connection:

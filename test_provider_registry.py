@@ -45,6 +45,9 @@ class ProviderRegistryTests(unittest.TestCase):
         for value in ["AIzaSyA12345678901234567890", "AKIA1234567890ABCDEF", "A" * 40]:
             with self.assertRaises(ValueError):
                 self.registry.add_provider("valid-provider", value, "custom", "DEMO_API_KEY")
+    def test_shorter_opaque_token_is_rejected(self):
+        with self.assertRaises(ValueError):
+            self.registry.add_provider("valid-provider", "Q7vN2kLm9RxT4aBcDeF6gHiJ8oP1sU3w", "custom", "DEMO_API_KEY")
 
 
 if __name__ == "__main__":

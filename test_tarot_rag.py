@@ -71,6 +71,23 @@ class TarotRagMoATests(unittest.TestCase):
             tarot_rag.index_paths(db, [root])
             self.assertEqual(0, tarot_rag.stats(db)["documents"])
 
+    def test_shorter_opaque_token_is_never_indexed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "notes.txt"
+            source.write_text("Q7vN2kLm9RxT4aBcDeF6gHiJ8oP1sU3w", encoding="utf-8")
+            result = tarot_rag.index_paths(root / "rag.sqlite3", [source])
+            self.assertEqual(0, result["added"])
+
+    def test_sensitive_parent_directory_is_never_indexed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "credentials_archive" / "notes.txt"
+            source.parent.mkdir()
+            source.write_text("ordinary content", encoding="utf-8")
+            result = tarot_rag.index_paths(root / "rag.sqlite3", [root])
+            self.assertEqual(0, result["added"])
+
     def test_context_moa_selects_ready_specialist_only(self):
         deck = router.load_deck(Path(__file__).with_name("deck.json"))
         outcome = tarot_moa.plan(deck, "Implement and test Python code", [])
