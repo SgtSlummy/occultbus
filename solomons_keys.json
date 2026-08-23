@@ -54,16 +54,16 @@
       "env_reference": null,
       "id": "key-codex-oauth",
       "llm": {
-        "model": "gpt-5.6-terra",
+        "model": "GPT 5.6 Luna",
         "provider": "openai-codex",
         "route": {
           "adapter": "hermes-openai-codex",
           "credential_reference": null,
-          "model": "gpt-5.6-terra",
+          "model": "gpt-5.6-luna",
           "provider": "openai-codex",
           "status": "verified"
         },
-        "tarot_llm_card": "high-priestess-codex"
+        "tarot_llm_card": "zen-gpt-5-6-luna"
       },
       "notes": "Credential value is never read or stored by Tarot Router.",
       "provider": "openai-codex",
@@ -311,23 +311,23 @@
       "env_reference": "OPENAI_API_KEY",
       "id": "key-openai-api",
       "llm": {
-        "model": "GPT 5.6 Terra",
+        "model": "GPT 5.6 Luna",
         "provider": "openai",
         "route": {
           "adapter": "openai-api",
           "credential_reference": "OPENAI_API_KEY",
-          "model": "gpt-5.6-terra",
+          "model": "gpt-5.6-luna",
           "provider": "openai",
           "status": "candidate-unverified"
         },
-        "tarot_llm_card": "zen-gpt-5-6-terra"
+        "tarot_llm_card": "zen-gpt-5-6-luna"
       },
       "notes": "Reference-only staged handle. Add a permitted credential and verify a canonical provider/model route before activation.",
       "provider": "openai",
       "scope": [
         "zen-gpt-5",
         "zen-gpt-5-codex",
-        "zen-gpt-5-6-terra"
+        "zen-gpt-5-6-luna"
       ],
       "state": "staged"
     },
@@ -336,16 +336,16 @@
       "env_reference": "OPENCODE_ZEN_API_KEY",
       "id": "key-opencode-zen",
       "llm": {
-        "model": "GPT 5.6 Terra",
+        "model": "GPT 5.6 Luna",
         "provider": "openai",
         "route": {
           "adapter": "opencode-zen",
           "credential_reference": "OPENCODE_ZEN_API_KEY",
-          "model": "GPT 5.6 Terra",
+          "model": "gpt-5.6-luna",
           "provider": "openai",
           "status": "candidate-unverified"
         },
-        "tarot_llm_card": "zen-gpt-5-6-terra"
+        "tarot_llm_card": "zen-gpt-5-6-luna"
       },
       "notes": "Catalog cards remain staged pending canonical API model and billing/terms verification.",
       "provider": "opencode-zen",
@@ -475,6 +475,29 @@
         "zen-glm-5",
         "zen-glm-5-1",
         "zen-glm-5-2"
+      ],
+      "state": "staged"
+    },
+    {
+      "authorization": "local endpoint; no secret",
+      "env_reference": "LOCAL_OSS_20_BASE_URL",
+      "id": "key-local-oss-20",
+      "llm": {
+        "model": "Local OSS 20",
+        "provider": "local",
+        "route": {
+          "adapter": "openai-compatible-local",
+          "credential_reference": "LOCAL_OSS_20_BASE_URL",
+          "model": "gpt-oss-20b",
+          "provider": "local",
+          "status": "candidate-unverified"
+        },
+        "tarot_llm_card": "wise-local-oss-20"
+      },
+      "notes": "Local OpenAI-compatible OSS 20 handle. Verify the /v1/models discovery before activation.",
+      "provider": "local",
+      "scope": [
+        "wise-local-oss-20"
       ],
       "state": "staged"
     }
