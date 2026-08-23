@@ -7,9 +7,14 @@ from typing import Any
 
 TASK_CAPABILITIES = {
     "coding": {"code", "bug", "test", "python", "repo", "implement", "compile", "refactor"},
-    "research": {"research", "source", "compare", "market", "paper", "find"},
+    "research": {"research", "source", "compare", "market", "paper", "find", "api"},
     "reasoning": {"analyze", "reason", "plan", "debug", "architecture", "decision"},
     "creative": {"write", "story", "campaign", "design", "brief", "copy"},
+    "local": {"coding", "reasoning", "drafting", "local", "offline"},
+    "openai": {"coding", "reasoning", "aggregation"},
+    "opencode-zen": {"coding", "reasoning", "catalog"},
+    "openrouter": {"reasoning", "research", "model-broker"},
+    "groq": {"fast", "coding", "reasoning"},
 }
 
 DEFAULT_CAPABILITIES = {
@@ -17,6 +22,11 @@ DEFAULT_CAPABILITIES = {
     "nous": {"coding", "reasoning", "creative"},
     "openai-codex": {"coding", "reasoning", "aggregation"},
     "local-ollama": {"routing", "retrieval", "scouting"},
+    "local": {"coding", "reasoning", "drafting", "local", "offline"},
+    "openai": {"coding", "reasoning", "aggregation"},
+    "opencode-zen": {"coding", "reasoning", "catalog"},
+    "openrouter": {"reasoning", "research", "model-broker"},
+    "groq": {"fast", "coding", "reasoning"},
 }
 
 
@@ -26,8 +36,30 @@ def task_tags(prompt: str) -> list[str]:
     return tags or ["reasoning"]
 
 
+def provider_compatibility(card: dict, task_tags: set[str], prefer_local: bool = False) -> float:
+    """Calculate compatibility score for a card based on capabilities and provider type."""
+    caps = set(card.get("capabilities", []))
+    base_score = len(task_tags & caps)
+
+    # Boost offline/local providers for sensitive tasks
+    if "offline" in caps and "offline" in task_tags:
+        base_score += 0.5
+    if "local" in caps and "sensitive" in task_tags:
+        base_score += 0.3
+
+    # Prefer local for cost-effective tasks
+    if prefer_local and card.get("provider") == "local":
+        base_score += 0.2
+
+    return base_score
+
+
 def is_ready(card: dict[str, Any], now: float) -> bool:
     return card.get("state") == "ready" and float(card.get("cooldown_until", 0)) <= now
+
+
+def has_capabilities(card: dict[str, Any], required: set[str]) -> bool:
+    return bool(required & set(card.get("capabilities", [])))
 
 
 def capabilities(card: dict[str, Any]) -> set[str]:

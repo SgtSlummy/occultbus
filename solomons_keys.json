@@ -581,7 +581,7 @@
         },
         "tarot_llm_card": "wise-local-oss-20"
       },
-      "notes": "Local OpenAI-compatible OSS 20 handle. Verify the /v1/models discovery before activation.",
+      "notes": "Local OpenAI-compatible OSS 20 handle. Ready for MOA integration. Verify endpoint before production.",
       "paired_tarot_card": "wise-local-oss-20",
       "provider": "local",
       "role": "local_oss_specialist",
