@@ -2,11 +2,287 @@
   "agents": {
     "agent_cards_file": "tarot_agent_cards.json",
     "enabled": true,
-    "identity_rule": "Tarot cards are agent personas. Solomon's Keys are LLM/provider handles. RAG selects pairings per task; no static card/key pairing exists.",
+    "identity_rule": "Each Solomon's Key is one agent identity. Each agent is paired with one Tarot-card LLM binding.",
     "key_layer": "solomons_keys.json",
     "max_parallel_specialists": 20,
     "mode": "dynamic-rag-match",
     "policy": "Provider-bound key handles only; no secret values, account rotation, or automatic activation.",
+    "registry": [
+      {
+        "capabilities": [],
+        "id": "solomon-agent-alibaba",
+        "identity": "Solomon Agent: Alibaba",
+        "key_handle": "key-alibaba",
+        "llm_model": "Qwen3.6 Plus",
+        "llm_provider": "alibaba",
+        "llm_tarot_card": "zen-qwen3-6-plus",
+        "llm_title": "Zen \u00b7 Qwen3.6 Plus",
+        "role": "qwen_specialist",
+        "state": "staged"
+      },
+      {
+        "capabilities": [],
+        "id": "solomon-agent-anthropic-direct",
+        "identity": "Solomon Agent: Anthropic Direct",
+        "key_handle": "key-anthropic-direct",
+        "llm_model": "Claude Sonnet 5",
+        "llm_provider": "anthropic",
+        "llm_tarot_card": "zen-claude-sonnet-5",
+        "llm_title": "Zen \u00b7 Claude Sonnet 5",
+        "role": "anthropic_specialist",
+        "state": "staged"
+      },
+      {
+        "capabilities": [
+          "aggregation",
+          "coding",
+          "reasoning",
+          "high-quality"
+        ],
+        "id": "solomon-agent-codex-oauth",
+        "identity": "Solomon Agent: Codex Oauth",
+        "key_handle": "key-codex-oauth",
+        "llm_model": "gpt-5.6-luna",
+        "llm_provider": "openai-codex",
+        "llm_tarot_card": "high-priestess-codex",
+        "llm_title": "The High Priestess",
+        "role": "final_aggregator",
+        "state": "ready"
+      },
+      {
+        "capabilities": [],
+        "id": "solomon-agent-deepseek",
+        "identity": "Solomon Agent: Deepseek",
+        "key_handle": "key-deepseek",
+        "llm_model": "deepseek-chat",
+        "llm_provider": "deepseek",
+        "llm_tarot_card": "hermit-deepseek",
+        "llm_title": "The Hermit",
+        "role": "analysis_specialist",
+        "state": "staged"
+      },
+      {
+        "capabilities": [],
+        "id": "solomon-agent-gemini",
+        "identity": "Solomon Agent: Gemini",
+        "key_handle": "key-gemini",
+        "llm_model": "gemini-2.5-flash",
+        "llm_provider": "gemini",
+        "llm_tarot_card": "moon-gemini",
+        "llm_title": "The Moon",
+        "role": "multimodal_specialist",
+        "state": "staged"
+      },
+      {
+        "capabilities": [],
+        "id": "solomon-agent-groq",
+        "identity": "Solomon Agent: Groq",
+        "key_handle": "key-groq",
+        "llm_model": "llama-3.3-70b-versatile",
+        "llm_provider": "groq",
+        "llm_tarot_card": "chariot-groq",
+        "llm_title": "The Chariot",
+        "role": "fast_specialist",
+        "state": "staged"
+      },
+      {
+        "capabilities": [],
+        "id": "solomon-agent-huggingface",
+        "identity": "Solomon Agent: Huggingface",
+        "key_handle": "key-huggingface",
+        "llm_model": "operator-selected-open-model",
+        "llm_provider": "huggingface",
+        "llm_tarot_card": "world-huggingface-llm",
+        "llm_title": "The World",
+        "role": "open_model_specialist",
+        "state": "staged"
+      },
+      {
+        "capabilities": [],
+        "id": "solomon-agent-kimi",
+        "identity": "Solomon Agent: Kimi",
+        "key_handle": "key-kimi",
+        "llm_model": "Kimi K3",
+        "llm_provider": "kimi",
+        "llm_tarot_card": "zen-kimi-k3",
+        "llm_title": "Zen \u00b7 Kimi K3",
+        "role": "long_context_specialist",
+        "state": "staged"
+      },
+      {
+        "capabilities": [
+          "routing",
+          "retrieval",
+          "scouting",
+          "offline"
+        ],
+        "id": "solomon-agent-local-ollama",
+        "identity": "Solomon Agent: Local Ollama",
+        "key_handle": "key-local-ollama",
+        "llm_model": "llama3.2:latest",
+        "llm_provider": "local-ollama",
+        "llm_tarot_card": "seeker-ollama",
+        "llm_title": "The Seeker",
+        "role": "local_orchestrator_and_rag",
+        "state": "ready"
+      },
+      {
+        "capabilities": [],
+        "id": "solomon-agent-minimax",
+        "identity": "Solomon Agent: Minimax",
+        "key_handle": "key-minimax",
+        "llm_model": "MiniMax M3",
+        "llm_provider": "minimax",
+        "llm_tarot_card": "zen-minimax-m3",
+        "llm_title": "Zen \u00b7 MiniMax M3",
+        "role": "minimax_specialist",
+        "state": "staged"
+      },
+      {
+        "capabilities": [],
+        "id": "solomon-agent-nous-oauth",
+        "identity": "Solomon Agent: Nous Oauth",
+        "key_handle": "key-nous-oauth",
+        "llm_model": "upstage/solar-pro4:free",
+        "llm_provider": "nous",
+        "llm_tarot_card": "sun-nous-free",
+        "llm_title": "The Sun",
+        "role": "free_catalog_specialist",
+        "state": "staged"
+      },
+      {
+        "capabilities": [
+          "coding",
+          "reasoning",
+          "research",
+          "high-throughput"
+        ],
+        "id": "solomon-agent-nvidia-nim",
+        "identity": "Solomon Agent: Nvidia Nim",
+        "key_handle": "key-nvidia-nim",
+        "llm_model": "nvidia/nemotron-3-super-120b-a12b",
+        "llm_provider": "nvidia",
+        "llm_tarot_card": "star-nvidia-nim",
+        "llm_title": "The Star",
+        "role": "reasoning_specialist",
+        "state": "ready"
+      },
+      {
+        "capabilities": [],
+        "id": "solomon-agent-nvidia-zen",
+        "identity": "Solomon Agent: Nvidia Zen",
+        "key_handle": "key-nvidia-zen",
+        "llm_model": "Nemotron 3.5 Lightning Free",
+        "llm_provider": "nvidia",
+        "llm_tarot_card": "zen-nemotron-3-5-lightning-free",
+        "llm_title": "Zen \u00b7 Nemotron 3.5 Lightning Free",
+        "role": "nvidia_catalog_specialist",
+        "state": "staged"
+      },
+      {
+        "capabilities": [],
+        "id": "solomon-agent-openai-api",
+        "identity": "Solomon Agent: Openai Api",
+        "key_handle": "key-openai-api",
+        "llm_model": "gpt-5.6-luna",
+        "llm_provider": "openai",
+        "llm_tarot_card": "zen-gpt-5-6-luna",
+        "llm_title": "Zen \u00b7 GPT 5.6 Terra",
+        "role": "openai_api_specialist",
+        "state": "staged"
+      },
+      {
+        "capabilities": [],
+        "id": "solomon-agent-opencode-zen",
+        "identity": "Solomon Agent: Opencode Zen",
+        "key_handle": "key-opencode-zen",
+        "llm_model": "gpt-5.6-luna",
+        "llm_provider": "openai",
+        "llm_tarot_card": "zen-gpt-5-6-luna",
+        "llm_title": "Zen \u00b7 GPT 5.6 Terra",
+        "role": "catalog_agent",
+        "state": "staged"
+      },
+      {
+        "capabilities": [],
+        "id": "solomon-agent-openrouter",
+        "identity": "Solomon Agent: Openrouter",
+        "key_handle": "key-openrouter",
+        "llm_model": "openai/gpt-oss-120b",
+        "llm_provider": "openrouter",
+        "llm_tarot_card": "magician-openrouter",
+        "llm_title": "The Magician",
+        "role": "model_broker_specialist",
+        "state": "staged"
+      },
+      {
+        "capabilities": [],
+        "id": "solomon-agent-stealth",
+        "identity": "Solomon Agent: Stealth",
+        "key_handle": "key-stealth",
+        "llm_model": "Big Pickle",
+        "llm_provider": "stealth",
+        "llm_tarot_card": "zen-big-pickle",
+        "llm_title": "Zen \u00b7 Big Pickle",
+        "role": "catalog_specialist",
+        "state": "staged"
+      },
+      {
+        "capabilities": [],
+        "id": "solomon-agent-xai",
+        "identity": "Solomon Agent: Xai",
+        "key_handle": "key-xai",
+        "llm_model": "Grok 4.6",
+        "llm_provider": "xai",
+        "llm_tarot_card": "zen-grok-4-6",
+        "llm_title": "Zen \u00b7 Grok 4.6",
+        "role": "grok_specialist",
+        "state": "staged"
+      },
+      {
+        "capabilities": [],
+        "id": "solomon-agent-xiaomi",
+        "identity": "Solomon Agent: Xiaomi",
+        "key_handle": "key-xiaomi",
+        "llm_model": "MiMo V2.5 Free",
+        "llm_provider": "xiaomi",
+        "llm_tarot_card": "zen-mimo-v2-5-free",
+        "llm_title": "Zen \u00b7 MiMo V2.5 Free",
+        "role": "mimo_specialist",
+        "state": "staged"
+      },
+      {
+        "capabilities": [],
+        "id": "solomon-agent-zai",
+        "identity": "Solomon Agent: Zai",
+        "key_handle": "key-zai",
+        "llm_model": "GLM 5",
+        "llm_provider": "zai",
+        "llm_tarot_card": "zen-glm-5",
+        "llm_title": "Zen \u00b7 GLM 5",
+        "role": "glm_specialist",
+        "state": "staged"
+      },
+      {
+        "capabilities": [
+          "reasoning",
+          "coding",
+          "drafting",
+          "local",
+          "offline",
+          "cost-effective"
+        ],
+        "id": "solomon-agent-local-oss-20",
+        "identity": "Solomon Agent: Local Oss 20",
+        "key_handle": "key-local-oss-20",
+        "llm_model": "gpt-oss-20b",
+        "llm_provider": "local",
+        "llm_tarot_card": "wise-local-oss-20",
+        "llm_title": "Wise \u00b7 Local OSS 20",
+        "role": "local_oss_specialist",
+        "state": "ready"
+      }
+    ],
     "reserve_aggregator_key": "key-codex-oauth",
     "stages": [
       "seeker_rag_preflight",
@@ -166,7 +442,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · Big Pickle",
+      "title": "Zen \u00b7 Big Pickle",
       "transport": "opencode-zen"
     },
     {
@@ -183,7 +459,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · Claude Fable 5",
+      "title": "Zen \u00b7 Claude Fable 5",
       "transport": "opencode-zen"
     },
     {
@@ -200,7 +476,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · Claude Haiku 4.5",
+      "title": "Zen \u00b7 Claude Haiku 4.5",
       "transport": "opencode-zen"
     },
     {
@@ -217,7 +493,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · Claude Opus 4.5",
+      "title": "Zen \u00b7 Claude Opus 4.5",
       "transport": "opencode-zen"
     },
     {
@@ -234,7 +510,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · Claude Opus 4.6",
+      "title": "Zen \u00b7 Claude Opus 4.6",
       "transport": "opencode-zen"
     },
     {
@@ -251,7 +527,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · Claude Opus 4.7",
+      "title": "Zen \u00b7 Claude Opus 4.7",
       "transport": "opencode-zen"
     },
     {
@@ -268,7 +544,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · Claude Opus 4.8",
+      "title": "Zen \u00b7 Claude Opus 4.8",
       "transport": "opencode-zen"
     },
     {
@@ -285,7 +561,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · Claude Opus 5",
+      "title": "Zen \u00b7 Claude Opus 5",
       "transport": "opencode-zen"
     },
     {
@@ -302,7 +578,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · Claude Sonnet 4",
+      "title": "Zen \u00b7 Claude Sonnet 4",
       "transport": "opencode-zen"
     },
     {
@@ -319,7 +595,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · Claude Sonnet 4.5",
+      "title": "Zen \u00b7 Claude Sonnet 4.5",
       "transport": "opencode-zen"
     },
     {
@@ -336,7 +612,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · Claude Sonnet 4.6",
+      "title": "Zen \u00b7 Claude Sonnet 4.6",
       "transport": "opencode-zen"
     },
     {
@@ -353,7 +629,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · Claude Sonnet 5",
+      "title": "Zen \u00b7 Claude Sonnet 5",
       "transport": "opencode-zen"
     },
     {
@@ -370,7 +646,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · GPT 5",
+      "title": "Zen \u00b7 GPT 5",
       "transport": "opencode-zen"
     },
     {
@@ -387,7 +663,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · GPT 5 Codex",
+      "title": "Zen \u00b7 GPT 5 Codex",
       "transport": "opencode-zen"
     },
     {
@@ -404,7 +680,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · GPT 5 Nano",
+      "title": "Zen \u00b7 GPT 5 Nano",
       "transport": "opencode-zen"
     },
     {
@@ -421,7 +697,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · GPT 5.1",
+      "title": "Zen \u00b7 GPT 5.1",
       "transport": "opencode-zen"
     },
     {
@@ -438,7 +714,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · GPT 5.1 Codex",
+      "title": "Zen \u00b7 GPT 5.1 Codex",
       "transport": "opencode-zen"
     },
     {
@@ -455,7 +731,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · GPT 5.1 Codex Max",
+      "title": "Zen \u00b7 GPT 5.1 Codex Max",
       "transport": "opencode-zen"
     },
     {
@@ -472,7 +748,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · GPT 5.1 Codex Mini",
+      "title": "Zen \u00b7 GPT 5.1 Codex Mini",
       "transport": "opencode-zen"
     },
     {
@@ -489,7 +765,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · GPT 5.2",
+      "title": "Zen \u00b7 GPT 5.2",
       "transport": "opencode-zen"
     },
     {
@@ -506,7 +782,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · GPT 5.2 Codex",
+      "title": "Zen \u00b7 GPT 5.2 Codex",
       "transport": "opencode-zen"
     },
     {
@@ -523,7 +799,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · GPT 5.3 Codex",
+      "title": "Zen \u00b7 GPT 5.3 Codex",
       "transport": "opencode-zen"
     },
     {
@@ -540,7 +816,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · GPT 5.3 Codex Spark",
+      "title": "Zen \u00b7 GPT 5.3 Codex Spark",
       "transport": "opencode-zen"
     },
     {
@@ -557,7 +833,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · GPT 5.4",
+      "title": "Zen \u00b7 GPT 5.4",
       "transport": "opencode-zen"
     },
     {
@@ -574,7 +850,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · GPT 5.4 Mini",
+      "title": "Zen \u00b7 GPT 5.4 Mini",
       "transport": "opencode-zen"
     },
     {
@@ -591,7 +867,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · GPT 5.4 Nano",
+      "title": "Zen \u00b7 GPT 5.4 Nano",
       "transport": "opencode-zen"
     },
     {
@@ -608,7 +884,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · GPT 5.4 Pro",
+      "title": "Zen \u00b7 GPT 5.4 Pro",
       "transport": "opencode-zen"
     },
     {
@@ -625,7 +901,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · GPT 5.5",
+      "title": "Zen \u00b7 GPT 5.5",
       "transport": "opencode-zen"
     },
     {
@@ -642,7 +918,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · GPT 5.5 Pro",
+      "title": "Zen \u00b7 GPT 5.5 Pro",
       "transport": "opencode-zen"
     },
     {
@@ -659,7 +935,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · GPT 5.6 Luna",
+      "title": "Zen \u00b7 GPT 5.6 Luna",
       "transport": "opencode-zen"
     },
     {
@@ -676,7 +952,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · GPT 5.6 Sol",
+      "title": "Zen \u00b7 GPT 5.6 Sol",
       "transport": "opencode-zen"
     },
     {
@@ -693,7 +969,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · GPT 5.6 Terra",
+      "title": "Zen \u00b7 GPT 5.6 Terra",
       "transport": "opencode-zen"
     },
     {
@@ -710,7 +986,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · Gemini 3 Flash",
+      "title": "Zen \u00b7 Gemini 3 Flash",
       "transport": "opencode-zen"
     },
     {
@@ -727,7 +1003,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · Gemini 3.1 Pro",
+      "title": "Zen \u00b7 Gemini 3.1 Pro",
       "transport": "opencode-zen"
     },
     {
@@ -744,7 +1020,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · Gemini 3.5 Flash",
+      "title": "Zen \u00b7 Gemini 3.5 Flash",
       "transport": "opencode-zen"
     },
     {
@@ -761,7 +1037,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · Gemini 3.5 Flash Lite",
+      "title": "Zen \u00b7 Gemini 3.5 Flash Lite",
       "transport": "opencode-zen"
     },
     {
@@ -778,7 +1054,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · Gemini 3.6 Flash",
+      "title": "Zen \u00b7 Gemini 3.6 Flash",
       "transport": "opencode-zen"
     },
     {
@@ -795,7 +1071,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · Gemini 3.7 Flash",
+      "title": "Zen \u00b7 Gemini 3.7 Flash",
       "transport": "opencode-zen"
     },
     {
@@ -812,7 +1088,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · DeepSeek V4 Flash",
+      "title": "Zen \u00b7 DeepSeek V4 Flash",
       "transport": "opencode-zen"
     },
     {
@@ -829,7 +1105,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · DeepSeek V4 Flash Free",
+      "title": "Zen \u00b7 DeepSeek V4 Flash Free",
       "transport": "opencode-zen"
     },
     {
@@ -846,7 +1122,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · DeepSeek V4 Pro",
+      "title": "Zen \u00b7 DeepSeek V4 Pro",
       "transport": "opencode-zen"
     },
     {
@@ -863,7 +1139,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · GLM 5",
+      "title": "Zen \u00b7 GLM 5",
       "transport": "opencode-zen"
     },
     {
@@ -880,7 +1156,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · GLM 5.1",
+      "title": "Zen \u00b7 GLM 5.1",
       "transport": "opencode-zen"
     },
     {
@@ -897,7 +1173,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · GLM 5.2",
+      "title": "Zen \u00b7 GLM 5.2",
       "transport": "opencode-zen"
     },
     {
@@ -914,7 +1190,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · Kimi K2.5",
+      "title": "Zen \u00b7 Kimi K2.5",
       "transport": "opencode-zen"
     },
     {
@@ -931,7 +1207,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · Kimi K2.6",
+      "title": "Zen \u00b7 Kimi K2.6",
       "transport": "opencode-zen"
     },
     {
@@ -948,7 +1224,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · Kimi K2.7 Code",
+      "title": "Zen \u00b7 Kimi K2.7 Code",
       "transport": "opencode-zen"
     },
     {
@@ -965,7 +1241,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · Kimi K3",
+      "title": "Zen \u00b7 Kimi K3",
       "transport": "opencode-zen"
     },
     {
@@ -982,7 +1258,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · Qwen3.5 Plus",
+      "title": "Zen \u00b7 Qwen3.5 Plus",
       "transport": "opencode-zen"
     },
     {
@@ -999,7 +1275,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · Qwen3.6 Plus",
+      "title": "Zen \u00b7 Qwen3.6 Plus",
       "transport": "opencode-zen"
     },
     {
@@ -1016,7 +1292,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · Grok 4.5",
+      "title": "Zen \u00b7 Grok 4.5",
       "transport": "opencode-zen"
     },
     {
@@ -1033,7 +1309,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · Grok 4.6",
+      "title": "Zen \u00b7 Grok 4.6",
       "transport": "opencode-zen"
     },
     {
@@ -1050,7 +1326,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · Grok Build 0.1",
+      "title": "Zen \u00b7 Grok Build 0.1",
       "transport": "opencode-zen"
     },
     {
@@ -1067,7 +1343,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · MiniMax M2.5",
+      "title": "Zen \u00b7 MiniMax M2.5",
       "transport": "opencode-zen"
     },
     {
@@ -1084,7 +1360,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · MiniMax M2.7",
+      "title": "Zen \u00b7 MiniMax M2.7",
       "transport": "opencode-zen"
     },
     {
@@ -1101,7 +1377,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · MiniMax M3",
+      "title": "Zen \u00b7 MiniMax M3",
       "transport": "opencode-zen"
     },
     {
@@ -1118,7 +1394,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · MiMo V2.5 Free",
+      "title": "Zen \u00b7 MiMo V2.5 Free",
       "transport": "opencode-zen"
     },
     {
@@ -1135,7 +1411,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · Hy3 Free",
+      "title": "Zen \u00b7 Hy3 Free",
       "transport": "opencode-zen"
     },
     {
@@ -1152,7 +1428,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · Laguna S 2.1 Free",
+      "title": "Zen \u00b7 Laguna S 2.1 Free",
       "transport": "opencode-zen"
     },
     {
@@ -1169,7 +1445,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · Muse Spark 1.2",
+      "title": "Zen \u00b7 Muse Spark 1.2",
       "transport": "opencode-zen"
     },
     {
@@ -1186,7 +1462,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · Muse Spark 1.2 Free",
+      "title": "Zen \u00b7 Muse Spark 1.2 Free",
       "transport": "opencode-zen"
     },
     {
@@ -1203,7 +1479,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · Nemotron 3 Ultra Free",
+      "title": "Zen \u00b7 Nemotron 3 Ultra Free",
       "transport": "opencode-zen"
     },
     {
@@ -1220,7 +1496,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · Nemotron 3.5 Lightning Free",
+      "title": "Zen \u00b7 Nemotron 3.5 Lightning Free",
       "transport": "opencode-zen"
     },
     {
@@ -1237,7 +1513,7 @@
       "role": "candidate",
       "source": "OpenCode Zen workspace enabled-model inventory (2026-08-20)",
       "state": "staged",
-      "title": "Zen · Ox Alpha Free",
+      "title": "Zen \u00b7 Ox Alpha Free",
       "transport": "opencode-zen"
     },
     {
@@ -1274,7 +1550,7 @@
       ],
       "role": "candidate",
       "state": "ready",
-      "title": "Wise · Local OSS 20",
+      "title": "Wise \u00b7 Local OSS 20",
       "transport": "openai-compatible-local"
     }
   ],

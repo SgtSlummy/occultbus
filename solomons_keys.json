@@ -2,6 +2,7 @@
   "component": "Solomon's Keys",
   "handles": [
     {
+      "agent_id": "solomon-agent-alibaba",
       "authorization": "environment reference",
       "env_reference": "DASHSCOPE_API_KEY",
       "id": "key-alibaba",
@@ -18,7 +19,9 @@
         "tarot_llm_card": "zen-qwen3-6-plus"
       },
       "notes": "Reference-only staged handle. Add a permitted credential and verify a canonical provider/model route before activation.",
+      "paired_tarot_card": "zen-qwen3-6-plus",
       "provider": "alibaba",
+      "role": "qwen_specialist",
       "scope": [
         "zen-qwen3-5-plus",
         "zen-qwen3-6-plus"
@@ -26,6 +29,7 @@
       "state": "staged"
     },
     {
+      "agent_id": "solomon-agent-anthropic-direct",
       "authorization": "environment reference",
       "env_reference": "ANTHROPIC_API_KEY",
       "id": "key-anthropic-direct",
@@ -42,7 +46,9 @@
         "tarot_llm_card": "zen-claude-sonnet-5"
       },
       "notes": "Reference-only staged handle. Add a permitted credential and verify a canonical provider/model route before activation.",
+      "paired_tarot_card": "zen-claude-sonnet-5",
       "provider": "anthropic",
+      "role": "anthropic_specialist",
       "scope": [
         "zen-claude-sonnet-5",
         "zen-claude-opus-5"
@@ -50,7 +56,14 @@
       "state": "staged"
     },
     {
+      "agent_id": "solomon-agent-codex-oauth",
       "authorization": "Hermes-managed OAuth pool",
+      "capabilities": [
+        "aggregation",
+        "coding",
+        "reasoning",
+        "high-quality"
+      ],
       "env_reference": null,
       "id": "key-codex-oauth",
       "llm": {
@@ -66,13 +79,16 @@
         "tarot_llm_card": "zen-gpt-5-6-luna"
       },
       "notes": "Credential value is never read or stored by Tarot Router.",
+      "paired_tarot_card": "high-priestess-codex",
       "provider": "openai-codex",
+      "role": "final_aggregator",
       "scope": [
         "high-priestess-codex"
       ],
       "state": "ready"
     },
     {
+      "agent_id": "solomon-agent-deepseek",
       "authorization": "environment reference",
       "env_reference": "DEEPSEEK_API_KEY",
       "id": "key-deepseek",
@@ -89,13 +105,16 @@
         "tarot_llm_card": "hermit-deepseek"
       },
       "notes": "Reference-only staged handle. Add a permitted credential and verify a canonical provider/model route before activation.",
+      "paired_tarot_card": "hermit-deepseek",
       "provider": "deepseek",
+      "role": "analysis_specialist",
       "scope": [
         "hermit-deepseek"
       ],
       "state": "staged"
     },
     {
+      "agent_id": "solomon-agent-gemini",
       "authorization": "environment reference",
       "env_reference": "GOOGLE_API_KEY",
       "id": "key-gemini",
@@ -112,13 +131,16 @@
         "tarot_llm_card": "moon-gemini"
       },
       "notes": "Reference-only staged handle. Add a permitted credential and verify a canonical provider/model route before activation.",
+      "paired_tarot_card": "moon-gemini",
       "provider": "gemini",
+      "role": "multimodal_specialist",
       "scope": [
         "moon-gemini"
       ],
       "state": "staged"
     },
     {
+      "agent_id": "solomon-agent-groq",
       "authorization": "environment reference",
       "env_reference": "GROQ_API_KEY",
       "id": "key-groq",
@@ -135,13 +157,16 @@
         "tarot_llm_card": "chariot-groq"
       },
       "notes": "Reference-only staged handle. Add a permitted credential and verify a canonical provider/model route before activation.",
+      "paired_tarot_card": "chariot-groq",
       "provider": "groq",
+      "role": "fast_specialist",
       "scope": [
         "chariot-groq"
       ],
       "state": "staged"
     },
     {
+      "agent_id": "solomon-agent-huggingface",
       "authorization": "environment reference",
       "env_reference": "HF_TOKEN",
       "id": "key-huggingface",
@@ -158,11 +183,14 @@
         "tarot_llm_card": "world-huggingface-llm"
       },
       "notes": "Reference-only staged handle. Add a permitted credential and verify a canonical provider/model route before activation.",
+      "paired_tarot_card": "world-huggingface-llm",
       "provider": "huggingface",
+      "role": "open_model_specialist",
       "scope": [],
       "state": "staged"
     },
     {
+      "agent_id": "solomon-agent-kimi",
       "authorization": "environment reference",
       "env_reference": "KIMI_API_KEY",
       "id": "key-kimi",
@@ -179,7 +207,9 @@
         "tarot_llm_card": "zen-kimi-k3"
       },
       "notes": "Reference-only staged handle. Add a permitted credential and verify a canonical provider/model route before activation.",
+      "paired_tarot_card": "zen-kimi-k3",
       "provider": "kimi",
+      "role": "long_context_specialist",
       "scope": [
         "zen-kimi-k2-5",
         "zen-kimi-k2-6",
@@ -189,7 +219,14 @@
       "state": "staged"
     },
     {
+      "agent_id": "solomon-agent-local-ollama",
       "authorization": "local endpoint; no secret",
+      "capabilities": [
+        "routing",
+        "retrieval",
+        "scouting",
+        "offline"
+      ],
       "env_reference": null,
       "id": "key-local-ollama",
       "llm": {
@@ -205,18 +242,16 @@
         "tarot_llm_card": "seeker-ollama"
       },
       "notes": "Local Seeker routing and RAG helper.",
+      "paired_tarot_card": "seeker-ollama",
       "provider": "local-ollama",
+      "role": "local_orchestrator_and_rag",
       "scope": [
         "seeker-ollama"
       ],
-      "state": "ready",
-      "capabilities": [
-        "routing",
-        "retrieval",
-        "scouting"
-      ]
+      "state": "ready"
     },
     {
+      "agent_id": "solomon-agent-minimax",
       "authorization": "environment reference",
       "env_reference": "MINIMAX_API_KEY",
       "id": "key-minimax",
@@ -233,7 +268,9 @@
         "tarot_llm_card": "zen-minimax-m3"
       },
       "notes": "Reference-only staged handle. Add a permitted credential and verify a canonical provider/model route before activation.",
+      "paired_tarot_card": "zen-minimax-m3",
       "provider": "minimax",
+      "role": "minimax_specialist",
       "scope": [
         "zen-minimax-m2-5",
         "zen-minimax-m2-7",
@@ -242,6 +279,7 @@
       "state": "staged"
     },
     {
+      "agent_id": "solomon-agent-nous-oauth",
       "authorization": "Hermes-managed OAuth pool",
       "env_reference": null,
       "id": "key-nous-oauth",
@@ -258,14 +296,23 @@
         "tarot_llm_card": "sun-nous-free"
       },
       "notes": "Activate only after direct model verification.",
+      "paired_tarot_card": "sun-nous-free",
       "provider": "nous",
+      "role": "free_catalog_specialist",
       "scope": [
         "sun-nous-free"
       ],
       "state": "staged"
     },
     {
+      "agent_id": "solomon-agent-nvidia-nim",
       "authorization": "environment reference",
+      "capabilities": [
+        "coding",
+        "reasoning",
+        "research",
+        "high-throughput"
+      ],
       "env_reference": "NVIDIA_API_KEY",
       "id": "key-nvidia-nim",
       "llm": {
@@ -281,18 +328,16 @@
         "tarot_llm_card": "star-nvidia-nim"
       },
       "notes": "Presence can be checked; the value is never returned.",
+      "paired_tarot_card": "star-nvidia-nim",
       "provider": "nvidia",
+      "role": "reasoning_specialist",
       "scope": [
         "star-nvidia-nim"
       ],
-      "state": "ready",
-      "capabilities": [
-        "coding",
-        "reasoning",
-        "research"
-      ]
+      "state": "ready"
     },
     {
+      "agent_id": "solomon-agent-nvidia-zen",
       "authorization": "environment reference",
       "env_reference": "NVIDIA_API_KEY",
       "id": "key-nvidia-zen",
@@ -309,7 +354,9 @@
         "tarot_llm_card": "zen-nemotron-3-5-lightning-free"
       },
       "notes": "Reference-only staged handle. Add a permitted credential and verify a canonical provider/model route before activation.",
+      "paired_tarot_card": "zen-nemotron-3-5-lightning-free",
       "provider": "nvidia",
+      "role": "nvidia_catalog_specialist",
       "scope": [
         "zen-nemotron-3-ultra-free",
         "zen-nemotron-3-5-lightning-free"
@@ -317,6 +364,7 @@
       "state": "staged"
     },
     {
+      "agent_id": "solomon-agent-openai-api",
       "authorization": "environment reference",
       "env_reference": "OPENAI_API_KEY",
       "id": "key-openai-api",
@@ -333,7 +381,9 @@
         "tarot_llm_card": "zen-gpt-5-6-luna"
       },
       "notes": "Reference-only staged handle. Add a permitted credential and verify a canonical provider/model route before activation.",
+      "paired_tarot_card": "zen-gpt-5-6-luna",
       "provider": "openai",
+      "role": "openai_api_specialist",
       "scope": [
         "zen-gpt-5",
         "zen-gpt-5-codex",
@@ -342,6 +392,7 @@
       "state": "staged"
     },
     {
+      "agent_id": "solomon-agent-opencode-zen",
       "authorization": "environment reference",
       "env_reference": "OPENCODE_ZEN_API_KEY",
       "id": "key-opencode-zen",
@@ -358,13 +409,16 @@
         "tarot_llm_card": "zen-gpt-5-6-luna"
       },
       "notes": "Catalog cards remain staged pending canonical API model and billing/terms verification.",
+      "paired_tarot_card": "zen-gpt-5-6-luna",
       "provider": "opencode-zen",
+      "role": "catalog_agent",
       "scope": [
         "zen-*"
       ],
       "state": "staged"
     },
     {
+      "agent_id": "solomon-agent-openrouter",
       "authorization": "environment reference",
       "env_reference": "OPENROUTER_API_KEY",
       "id": "key-openrouter",
@@ -381,13 +435,16 @@
         "tarot_llm_card": "magician-openrouter"
       },
       "notes": "Reference-only staged handle. Add a permitted credential and verify a canonical provider/model route before activation.",
+      "paired_tarot_card": "magician-openrouter",
       "provider": "openrouter",
+      "role": "model_broker_specialist",
       "scope": [
         "magician-openrouter"
       ],
       "state": "staged"
     },
     {
+      "agent_id": "solomon-agent-stealth",
       "authorization": "environment reference",
       "env_reference": "STEALTH_API_KEY",
       "id": "key-stealth",
@@ -404,7 +461,9 @@
         "tarot_llm_card": "zen-big-pickle"
       },
       "notes": "Reference-only staged handle. Add a permitted credential and verify a canonical provider/model route before activation.",
+      "paired_tarot_card": "zen-big-pickle",
       "provider": "stealth",
+      "role": "catalog_specialist",
       "scope": [
         "zen-big-pickle",
         "zen-hy3-free",
@@ -416,6 +475,7 @@
       "state": "staged"
     },
     {
+      "agent_id": "solomon-agent-xai",
       "authorization": "environment reference",
       "env_reference": "XAI_API_KEY",
       "id": "key-xai",
@@ -432,7 +492,9 @@
         "tarot_llm_card": "zen-grok-4-6"
       },
       "notes": "Reference-only staged handle. Add a permitted credential and verify a canonical provider/model route before activation.",
+      "paired_tarot_card": "zen-grok-4-6",
       "provider": "xai",
+      "role": "grok_specialist",
       "scope": [
         "zen-grok-4-5",
         "zen-grok-4-6",
@@ -441,6 +503,7 @@
       "state": "staged"
     },
     {
+      "agent_id": "solomon-agent-xiaomi",
       "authorization": "environment reference",
       "env_reference": "XIAOMI_API_KEY",
       "id": "key-xiaomi",
@@ -457,13 +520,16 @@
         "tarot_llm_card": "zen-mimo-v2-5-free"
       },
       "notes": "Reference-only staged handle. Add a permitted credential and verify a canonical provider/model route before activation.",
+      "paired_tarot_card": "zen-mimo-v2-5-free",
       "provider": "xiaomi",
+      "role": "mimo_specialist",
       "scope": [
         "zen-mimo-v2-5-free"
       ],
       "state": "staged"
     },
     {
+      "agent_id": "solomon-agent-zai",
       "authorization": "environment reference",
       "env_reference": "ZAI_API_KEY",
       "id": "key-zai",
@@ -480,7 +546,9 @@
         "tarot_llm_card": "zen-glm-5"
       },
       "notes": "Reference-only staged handle. Add a permitted credential and verify a canonical provider/model route before activation.",
+      "paired_tarot_card": "zen-glm-5",
       "provider": "zai",
+      "role": "glm_specialist",
       "scope": [
         "zen-glm-5",
         "zen-glm-5-1",
@@ -489,7 +557,16 @@
       "state": "staged"
     },
     {
+      "agent_id": "solomon-agent-local-oss-20",
       "authorization": "local endpoint; no secret",
+      "capabilities": [
+        "reasoning",
+        "coding",
+        "drafting",
+        "local",
+        "offline",
+        "cost-effective"
+      ],
       "env_reference": "LOCAL_OSS_20_BASE_URL",
       "id": "key-local-oss-20",
       "llm": {
@@ -500,23 +577,18 @@
           "credential_reference": "LOCAL_OSS_20_BASE_URL",
           "model": "gpt-oss-20b",
           "provider": "local",
-          "status": "verified"
+          "status": "ready-operator-marked"
         },
         "tarot_llm_card": "wise-local-oss-20"
       },
       "notes": "Local OpenAI-compatible OSS 20 handle. Verify the /v1/models discovery before activation.",
+      "paired_tarot_card": "wise-local-oss-20",
       "provider": "local",
+      "role": "local_oss_specialist",
       "scope": [
         "wise-local-oss-20"
       ],
-      "state": "ready",
-      "capabilities": [
-        "reasoning",
-        "coding",
-        "drafting",
-        "local",
-        "offline"
-      ]
+      "state": "ready"
     }
   ],
   "policy": "References only: this file must never contain raw credential values. A handle states where authorization is managed and whether a card may be considered for planning.",
