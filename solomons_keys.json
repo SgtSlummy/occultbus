@@ -209,7 +209,12 @@
       "scope": [
         "seeker-ollama"
       ],
-      "state": "ready"
+      "state": "ready",
+      "capabilities": [
+        "routing",
+        "retrieval",
+        "scouting"
+      ]
     },
     {
       "authorization": "environment reference",
@@ -280,7 +285,12 @@
       "scope": [
         "star-nvidia-nim"
       ],
-      "state": "ready"
+      "state": "ready",
+      "capabilities": [
+        "coding",
+        "reasoning",
+        "research"
+      ]
     },
     {
       "authorization": "environment reference",
@@ -490,7 +500,7 @@
           "credential_reference": "LOCAL_OSS_20_BASE_URL",
           "model": "gpt-oss-20b",
           "provider": "local",
-          "status": "candidate-unverified"
+          "status": "verified"
         },
         "tarot_llm_card": "wise-local-oss-20"
       },
@@ -499,7 +509,14 @@
       "scope": [
         "wise-local-oss-20"
       ],
-      "state": "staged"
+      "state": "ready",
+      "capabilities": [
+        "reasoning",
+        "coding",
+        "drafting",
+        "local",
+        "offline"
+      ]
     }
   ],
   "policy": "References only: this file must never contain raw credential values. A handle states where authorization is managed and whether a card may be considered for planning.",
