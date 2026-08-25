@@ -39,6 +39,13 @@ class SolomonKeysAndAgentsTests(unittest.TestCase):
         self.assertNotIn(result["aggregator"]["agent_card"], {pair["agent_card"] for pair in result["dynamic_assignments"]})
         self.assertTrue(all(pair["agent_card"].startswith("card-") for pair in result["dynamic_assignments"]))
         self.assertTrue(all(pair["llm_key"].startswith("key-") for pair in result["dynamic_assignments"]))
+
+    def test_local_provider_prompt_maps_to_local_capabilities(self):
+        capabilities = tarot_agents.task_capabilities("Use the local OBus provider to check the weather")
+
+        self.assertIn("local", capabilities)
+        self.assertIn("offline", capabilities)
+
     def test_cooling_key_is_excluded_from_dynamic_matching(self):
         deck = dict(self.deck)
         deck["key_cooldowns"] = {"key-nvidia-nim": 4102444800}

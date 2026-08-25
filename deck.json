@@ -960,8 +960,8 @@
       "cooldown_until": 0,
       "description": "Staged from the signed-in OpenCode Zen workspace. UI availability does not establish no-cost access, billing eligibility, or a canonical API model ID; operator verification is required before activation.",
       "display_name": "GPT 5.6 Terra",
-      "id": "zen-gpt-5-6-luna",
-      "model": "gpt-5.6-luna",
+      "id": "zen-gpt-5-6-terra",
+      "model": "GPT 5.6 Terra",
       "provider": "openai",
       "required_env": [
         "OPENCODE_ZEN_API_KEY"

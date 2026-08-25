@@ -63,7 +63,11 @@ def task_capabilities(prompt: str) -> set[str]:
         "coding": {"coding", "tools", "execution"}, "research": {"research", "retrieval"},
         "reasoning": {"reasoning", "analysis", "strategy"}, "creative": {"creative", "writing", "design"},
     }
-    result = {value for tag in tags for value in aliases[tag]}
+    result = {
+        value
+        for tag in tags
+        for value in aliases.get(tag, tarot_moa.DEFAULT_CAPABILITIES.get(tag, {tag}))
+    }
     if raw & {"debug", "bug", "failure"}: result |= {"debugging", "analysis"}
     if raw & {"security", "privacy", "policy"}: result |= {"security", "privacy", "review"}
     if raw & {"architecture", "system"}: result |= {"architecture", "governance"}
