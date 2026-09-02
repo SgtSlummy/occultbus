@@ -15,7 +15,7 @@ occultbus = ProviderProfile(
     display_name="OccultBus Local API",
     description="Local OpenAI-compatible OccultBus routing gateway",
     base_url="http://127.0.0.1:8787/v1",
-    fallback_models=("occultbus", "default"),
+    fallback_models=("default", "occultbus", "hf.co/OBLITERATUS/Qwen3.8-27B-OBLITERATED:Q4_K_M"),
     default_max_tokens=8192,
 )
 register_provider(occultbus)
